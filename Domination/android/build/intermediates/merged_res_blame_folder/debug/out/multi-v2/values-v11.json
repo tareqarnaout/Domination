@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/incremental/mergeDebugResources/merged.dir/values-v11/values-v11.xml",
+            "map": [
+                {
+                    "source": "/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/packaged_res/debug/values-v11/values-v11.xml",
+                    "from": {
+                        "startLines": "2,5,8,11,12,13,14,18,21,22,25,28,29",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,209,381,543,605,679,751,939,1105,1159,1304,1461,1527",
+                        "endLines": "4,7,10,11,12,13,17,20,21,24,27,28,31",
+                        "endColumns": "9,9,9,61,73,71,9,9,53,9,9,65,9",
+                        "endOffsets": "204,376,538,600,674,746,934,1100,1154,1299,1456,1522,1676"
+                    }
+                }
+            ]
+        }
+    ]
+}

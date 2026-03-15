@@ -1,0 +1,435 @@
+javax/microedition/location/LocationProvider.java
+ javax.microedition.location.LocationProvider
+javax/microedition/rms/RecordStore.java
+ javax.microedition.rms.RecordStore
+javax/microedition/pim/PIMException.java
+ javax.microedition.pim.PIMException
+it/gerdavax/android/bluetooth/BluetoothDevice.java
+ it.gerdavax.android.bluetooth.BluetoothDevice
+ it.gerdavax.android.bluetooth.BluetoothDevice$BluetoothClasses
+ it.gerdavax.android.bluetooth.BluetoothDevice$BluetoothProfiles
+ it.gerdavax.android.bluetooth.BluetoothDevice$BluetoothProtocols
+javax/microedition/media/control/StopTimeControl.java
+ javax.microedition.media.control.StopTimeControl
+javax/microedition/media/control/MIDIControl.java
+ javax.microedition.media.control.MIDIControl
+it/gerdavax/android/bluetooth/util/PlatformChecker.java
+ it.gerdavax.android.bluetooth.util.PlatformChecker
+it/gerdavax/android/bluetooth/RemoteBluetoothDevice.java
+ it.gerdavax.android.bluetooth.RemoteBluetoothDevice
+javax/microedition/media/Control.java
+ javax.microedition.media.Control
+javax/microedition/rms/RecordStoreNotOpenException.java
+ javax.microedition.rms.RecordStoreNotOpenException
+javax/bluetooth/BluetoothStateException.java
+ javax.bluetooth.BluetoothStateException
+net/yura/android/LoadingDialog.java
+ net.yura.android.LoadingDialog
+ net.yura.android.LoadingDialog$1
+javax/microedition/m3g/Image2D.java
+ javax.microedition.m3g.Image2D
+android/bluetooth/BluetoothDevice.java
+ android.bluetooth.BluetoothDevice
+javax/microedition/midlet/MIDletStateChangeException.java
+ javax.microedition.midlet.MIDletStateChangeException
+javax/microedition/location/Orientation.java
+ javax.microedition.location.Orientation
+javax/microedition/media/player/CameraPlayer.java
+ javax.microedition.media.player.CameraPlayer
+ javax.microedition.media.player.CameraPlayer$1
+ javax.microedition.media.player.CameraPlayer$Preview
+javax/microedition/lcdui/game/GameCanvas.java
+ javax.microedition.lcdui.game.GameCanvas
+javax/microedition/io/SocketConnection.java
+ javax.microedition.io.SocketConnection
+it/gerdavax/android/bluetooth/util/ReflectionUtils.java
+ it.gerdavax.android.bluetooth.util.ReflectionUtils
+javax/bluetooth/L2CAPConnectionNotifier.java
+ javax.bluetooth.L2CAPConnectionNotifier
+javax/microedition/lcdui/game/Sprite.java
+ javax.microedition.lcdui.game.Sprite
+net/yura/android/messaging/BinaryMessageImpl.java
+ net.yura.android.messaging.BinaryMessageImpl
+javax/obex/ResponseCodes.java
+ javax.obex.ResponseCodes
+net/yura/android/rms/SqlRecordEnumeration.java
+ net.yura.android.rms.SqlRecordEnumeration
+ net.yura.android.rms.SqlRecordEnumeration$RecordComparatorWrapper
+javax/microedition/rms/RecordStoreFullException.java
+ javax.microedition.rms.RecordStoreFullException
+javax/microedition/rms/RecordStoreException.java
+ javax.microedition.rms.RecordStoreException
+javax/microedition/media/control/FramePositioningControl.java
+ javax.microedition.media.control.FramePositioningControl
+javax/microedition/pki/Certificate.java
+ javax.microedition.pki.Certificate
+javax/microedition/media/protocol/ContentDescriptor.java
+ javax.microedition.media.protocol.ContentDescriptor
+javax/microedition/pki/CertificateException.java
+ javax.microedition.pki.CertificateException
+javax/microedition/media/player/BasicPlayer.java
+ javax.microedition.media.player.BasicPlayer
+ javax.microedition.media.player.BasicPlayer$1
+ javax.microedition.media.player.BasicPlayer$2
+com/nokia/mid/ui/DirectUtils.java
+ com.nokia.mid.ui.DirectUtils
+ com.nokia.mid.ui.DirectUtils$1
+javax/microedition/m3g/Background.java
+ javax.microedition.m3g.Background
+javax/microedition/media/protocol/SourceStream.java
+ javax.microedition.media.protocol.SourceStream
+net/yura/android/plaf/AndroidBorder.java
+ net.yura.android.plaf.AndroidBorder
+javax/microedition/media/Player.java
+ javax.microedition.media.Player
+javax/microedition/rms/RecordFilter.java
+ javax.microedition.rms.RecordFilter
+javax/bluetooth/RemoteDevice.java
+ javax.bluetooth.RemoteDevice
+javax/microedition/lcdui/Font.java
+ javax.microedition.lcdui.Font
+javax/microedition/media/control/RateControl.java
+ javax.microedition.media.control.RateControl
+it/gerdavax/android/bluetooth/BluetoothException.java
+ it.gerdavax.android.bluetooth.BluetoothException
+javax/microedition/lcdui/Command.java
+ javax.microedition.lcdui.Command
+javax/microedition/lcdui/Screen.java
+ javax.microedition.lcdui.Screen
+javax/microedition/lcdui/TextBox.java
+ javax.microedition.lcdui.TextBox
+ javax.microedition.lcdui.TextBox$TextBoxView
+it/gerdavax/android/bluetooth/LocalBluetoothDevice.java
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$1
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$AndroidBluetoothConstants
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$BluetoothBroadcastReceiver
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$BluetoothDeviceCallback
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$BluetoothDeviceCallback$1
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$BluetoothSocketImpl
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$BluetoothSocketImpl$BluetoothInputStream
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$BluetoothSocketImpl$BluetoothOutputStream
+ it.gerdavax.android.bluetooth.LocalBluetoothDevice$RemoteBluetoothDeviceImpl
+javax/obex/ServerRequestHandler.java
+ javax.obex.ServerRequestHandler
+javax/microedition/media/MediaException.java
+ javax.microedition.media.MediaException
+it/gerdavax/android/bluetooth/util/Scout.java
+ it.gerdavax.android.bluetooth.util.Scout
+net/yura/android/AndroidMeActivity.java
+ net.yura.android.AndroidMeActivity
+ net.yura.android.AndroidMeActivity$1
+ net.yura.android.AndroidMeActivity$2
+ net.yura.android.AndroidMeActivity$3
+ net.yura.android.AndroidMeActivity$3$1
+javax/obex/ClientSession.java
+ javax.obex.ClientSession
+javax/microedition/pim/PIMItem.java
+ javax.microedition.pim.PIMItem
+net/yura/android/AndroidRemoteTest.java
+ net.yura.android.AndroidRemoteTest
+ net.yura.android.AndroidRemoteTest$1
+ net.yura.android.AndroidRemoteTest$2
+javax/microedition/io/HttpsConnection.java
+ javax.microedition.io.HttpsConnection
+javax/microedition/location/Criteria.java
+ javax.microedition.location.Criteria
+android/bluetooth/BluetoothAdapter.java
+ android.bluetooth.BluetoothAdapter
+javax/microedition/io/StreamConnectionNotifier.java
+ javax.microedition.io.StreamConnectionNotifier
+javax/microedition/location/LocationListener.java
+ javax.microedition.location.LocationListener
+javax/microedition/rms/RecordListener.java
+ javax.microedition.rms.RecordListener
+javax/wireless/messaging/MessageListener.java
+ javax.wireless.messaging.MessageListener
+javax/wireless/messaging/TextMessage.java
+ javax.wireless.messaging.TextMessage
+net/yura/android/datepicker/CalendarPickerActivity.java
+ net.yura.android.datepicker.CalendarPickerActivity
+ net.yura.android.datepicker.CalendarPickerActivity$1
+ net.yura.android.datepicker.CalendarPickerActivity$2
+net/yura/android/AlertOptionPane.java
+ net.yura.android.AlertOptionPane
+javax/microedition/midlet/MIDlet.java
+ javax.microedition.midlet.MIDlet
+ javax.microedition.midlet.MIDlet$1
+ javax.microedition.midlet.MIDlet$2
+ javax.microedition.midlet.MIDlet$PhoneListener
+javax/microedition/lcdui/Display.java
+ javax.microedition.lcdui.Display
+ javax.microedition.lcdui.Display$1
+javax/microedition/media/protocol/DataSource.java
+ javax.microedition.media.protocol.DataSource
+android/bluetooth/IBluetoothDeviceCallback.java
+ android.bluetooth.IBluetoothDeviceCallback
+ android.bluetooth.IBluetoothDeviceCallback$Stub
+ android.bluetooth.IBluetoothDeviceCallback$Stub$Proxy
+net/yura/android/pim/AbstractPIMList.java
+ net.yura.android.pim.AbstractPIMList
+javax/microedition/io/SecurityInfo.java
+ javax.microedition.io.SecurityInfo
+javax/microedition/media/control/PitchControl.java
+ javax.microedition.media.control.PitchControl
+net/yura/android/pim/FieldInfo.java
+ net.yura.android.pim.FieldInfo
+javax/microedition/io/file/FileSystemListener.java
+ javax.microedition.io.file.FileSystemListener
+javax/bluetooth/DataElement.java
+ javax.bluetooth.DataElement
+javax/bluetooth/L2CAPConnection.java
+ javax.bluetooth.L2CAPConnection
+net/yura/android/io/SocketConnection.java
+ net.yura.android.io.SocketConnection
+ net.yura.android.io.SocketConnection$ConnectivityBroadcastReceiver
+javax/microedition/media/player/AudioPlayer.java
+ javax.microedition.media.player.AudioPlayer
+net/yura/android/WebViewActivity.java
+ net.yura.android.WebViewActivity
+ net.yura.android.WebViewActivity$1
+javax/wireless/messaging/BinaryMessage.java
+ javax.wireless.messaging.BinaryMessage
+net/yura/android/plaf/NinePatchBitmapFactory.java
+ net.yura.android.plaf.NinePatchBitmapFactory
+ net.yura.android.plaf.NinePatchBitmapFactory$Range
+ net.yura.android.plaf.NinePatchBitmapFactory$RangeLists
+net/yura/android/io/ServerSocketConnection.java
+ net.yura.android.io.ServerSocketConnection
+javax/microedition/media/TonePlayer.java
+ javax.microedition.media.TonePlayer
+javax/bluetooth/BluetoothConnectionException.java
+ javax.bluetooth.BluetoothConnectionException
+net/yura/android/pim/ContactDao.java
+ net.yura.android.pim.ContactDao
+javax/microedition/io/ContentConnection.java
+ javax.microedition.io.ContentConnection
+net/yura/android/pim/ContactEnumeration.java
+ net.yura.android.pim.ContactEnumeration
+net/yura/android/rms/SqlDao.java
+ net.yura.android.rms.SqlDao
+ net.yura.android.rms.SqlDao$RecordStoreSqliteOpenHelper
+javax/microedition/rms/RecordComparator.java
+ javax.microedition.rms.RecordComparator
+javax/microedition/pim/PIMList.java
+ javax.microedition.pim.PIMList
+javax/microedition/lcdui/Graphics.java
+ javax.microedition.lcdui.Graphics
+javax/microedition/location/LocationException.java
+ javax.microedition.location.LocationException
+javax/microedition/media/control/TempoControl.java
+ javax.microedition.media.control.TempoControl
+javax/microedition/io/Connection.java
+ javax.microedition.io.Connection
+javax/microedition/media/TimeBase.java
+ javax.microedition.media.TimeBase
+com/nokia/mid/ui/DirectGraphics.java
+ com.nokia.mid.ui.DirectGraphics
+javax/microedition/rms/RecordEnumeration.java
+ javax.microedition.rms.RecordEnumeration
+javax/wireless/messaging/MessageConnection.java
+ javax.wireless.messaging.MessageConnection
+it/gerdavax/android/bluetooth/RemoteBluetoothDeviceListener.java
+ it.gerdavax.android.bluetooth.RemoteBluetoothDeviceListener
+javax/microedition/location/Landmark.java
+ javax.microedition.location.Landmark
+javax/microedition/media/control/VideoControl.java
+ javax.microedition.media.control.VideoControl
+net/yura/android/NativeAndroidTextField.java
+ net.yura.android.NativeAndroidTextField
+ net.yura.android.NativeAndroidTextField$1
+ net.yura.android.NativeAndroidTextField$2
+ net.yura.android.NativeAndroidTextField$3
+ net.yura.android.NativeAndroidTextField$4
+ net.yura.android.NativeAndroidTextField$5
+ net.yura.android.NativeAndroidTextField$NativeEditText
+net/yura/android/plaf/AndroidIcon.java
+ net.yura.android.plaf.AndroidIcon
+javax/microedition/io/ConnectionNotFoundException.java
+ javax.microedition.io.ConnectionNotFoundException
+javax/obex/PasswordAuthentication.java
+ javax.obex.PasswordAuthentication
+javax/microedition/io/file/FileConnection.java
+ javax.microedition.io.file.FileConnection
+net/yura/android/plaf/BorderWithDivider.java
+ net.yura.android.plaf.BorderWithDivider
+net/yura/android/pim/ContactListImpl.java
+ net.yura.android.pim.ContactListImpl
+net/yura/android/pim/ContactFactory.java
+ net.yura.android.pim.ContactFactory
+javax/microedition/media/Controllable.java
+ javax.microedition.media.Controllable
+javax/microedition/lcdui/TextField.java
+ javax.microedition.lcdui.TextField
+javax/microedition/io/HttpConnection.java
+ javax.microedition.io.HttpConnection
+javax/microedition/io/file/FileSystemRegistry.java
+ javax.microedition.io.file.FileSystemRegistry
+javax/microedition/lcdui/Image.java
+ javax.microedition.lcdui.Image
+ javax.microedition.lcdui.Image$ResourceInputStream
+javax/bluetooth/DiscoveryAgent.java
+ javax.bluetooth.DiscoveryAgent
+javax/microedition/pim/UnsupportedFieldException.java
+ javax.microedition.pim.UnsupportedFieldException
+net/yura/android/MenuSystem.java
+ net.yura.android.MenuSystem
+javax/microedition/io/ServerSocketConnection.java
+ javax.microedition.io.ServerSocketConnection
+javax/microedition/location/AddressInfo.java
+ javax.microedition.location.AddressInfo
+net/yura/android/messaging/TextMessageImpl.java
+ net.yura.android.messaging.TextMessageImpl
+net/yura/android/pim/Field.java
+ net.yura.android.pim.Field
+net/yura/android/io/AndroidURLConnection.java
+ net.yura.android.io.AndroidURLConnection
+javax/microedition/location/ProximityListener.java
+ javax.microedition.location.ProximityListener
+javax/microedition/media/control/VolumeControl.java
+ javax.microedition.media.control.VolumeControl
+net/yura/android/push/FCMIntentService.java
+ net.yura.android.push.FCMIntentService
+javax/microedition/io/Connector.java
+ javax.microedition.io.Connector
+net/yura/android/plaf/IconBorder.java
+ net.yura.android.plaf.IconBorder
+it/gerdavax/android/bluetooth/BluetoothSocket.java
+ it.gerdavax.android.bluetooth.BluetoothSocket
+javax/microedition/amms/AndroidJpegEncoder.java
+ javax.microedition.amms.AndroidJpegEncoder
+javax/microedition/amms/control/ImageFormatControl.java
+ javax.microedition.amms.control.ImageFormatControl
+javax/microedition/media/control/ToneControl.java
+ javax.microedition.media.control.ToneControl
+android/view/inputmethod/CorrectionInfo.java
+ android.view.inputmethod.CorrectionInfo
+javax/microedition/pim/PIM.java
+ javax.microedition.pim.PIM
+javax/microedition/lcdui/Canvas.java
+ javax.microedition.lcdui.Canvas
+ javax.microedition.lcdui.Canvas$1
+ javax.microedition.lcdui.Canvas$CanvasView
+ javax.microedition.lcdui.Canvas$CanvasView$1
+ javax.microedition.lcdui.Canvas$InputHelper
+javax/microedition/lcdui/Displayable.java
+ javax.microedition.lcdui.Displayable
+ javax.microedition.lcdui.Displayable$1
+net/yura/android/messaging/MessageConnectionImpl.java
+ net.yura.android.messaging.MessageConnectionImpl
+net/yura/android/io/AndroidAssetConnection.java
+ net.yura.android.io.AndroidAssetConnection
+ net.yura.android.io.AndroidAssetConnection$1
+javax/microedition/lcdui/AlertType.java
+ javax.microedition.lcdui.AlertType
+javax/microedition/io/OutputConnection.java
+ javax.microedition.io.OutputConnection
+javax/microedition/amms/GlobalManager.java
+ javax.microedition.amms.GlobalManager
+javax/microedition/location/LandmarkException.java
+ javax.microedition.location.LandmarkException
+javax/microedition/location/LandmarkStore.java
+ javax.microedition.location.LandmarkStore
+javax/microedition/lcdui/CommandListener.java
+ javax.microedition.lcdui.CommandListener
+javax/bluetooth/LocalDevice.java
+ javax.bluetooth.LocalDevice
+ javax.bluetooth.LocalDevice$1
+javax/bluetooth/ServiceRegistrationException.java
+ javax.bluetooth.ServiceRegistrationException
+net/yura/android/AndroidMeApp.java
+ net.yura.android.AndroidMeApp
+ net.yura.android.AndroidMeApp$1
+ net.yura.android.AndroidMeApp$2
+ net.yura.android.AndroidMeApp$SystemChangedBroadcastReceiver
+javax/microedition/io/StreamConnection.java
+ javax.microedition.io.StreamConnection
+javax/microedition/location/Location.java
+ javax.microedition.location.Location
+net/yura/mobile/BuildConfig.java
+ net.yura.mobile.BuildConfig
+javax/bluetooth/DiscoveryListener.java
+ javax.bluetooth.DiscoveryListener
+javax/microedition/io/InputConnection.java
+ javax.microedition.io.InputConnection
+net/yura/android/push/PushRegistrar.java
+ net.yura.android.push.PushRegistrar
+net/yura/android/pim/AndroidPim.java
+ net.yura.android.pim.AndroidPim
+javax/microedition/location/Coordinates.java
+ javax.microedition.location.Coordinates
+net/yura/android/log/LogOutputStream.java
+ net.yura.android.log.LogOutputStream
+javax/microedition/location/LocationImpl.java
+ javax.microedition.location.LocationImpl
+javax/bluetooth/ServiceRecord.java
+ javax.bluetooth.ServiceRecord
+javax/bluetooth/DeviceClass.java
+ javax.bluetooth.DeviceClass
+javax/obex/Operation.java
+ javax.obex.Operation
+javax/wireless/messaging/Message.java
+ javax.wireless.messaging.Message
+javax/microedition/pim/Contact.java
+ javax.microedition.pim.Contact
+javax/microedition/m3g/Graphics3D.java
+ javax.microedition.m3g.Graphics3D
+javax/microedition/location/QualifiedCoordinates.java
+ javax.microedition.location.QualifiedCoordinates
+net/yura/android/bluetooth/BluetoothManager.java
+ net.yura.android.bluetooth.BluetoothManager
+ net.yura.android.bluetooth.BluetoothManager$EventReceiver_1_6
+ net.yura.android.bluetooth.BluetoothManager$EventReceiver_2_0
+net/yura/android/pim/ContactImpl.java
+ net.yura.android.pim.ContactImpl
+javax/obex/SessionNotifier.java
+ javax.obex.SessionNotifier
+javax/microedition/media/PlayerListener.java
+ javax.microedition.media.PlayerListener
+net/yura/android/NativeAndroidMenu.java
+ net.yura.android.NativeAndroidMenu
+ net.yura.android.NativeAndroidMenu$1
+ net.yura.android.NativeAndroidMenu$2
+javax/microedition/rms/InvalidRecordIDException.java
+ javax.microedition.rms.InvalidRecordIDException
+javax/microedition/lcdui/game/Layer.java
+ javax.microedition.lcdui.game.Layer
+javax/obex/Authenticator.java
+ javax.obex.Authenticator
+net/yura/android/plaf/AndroidLookAndFeel.java
+ net.yura.android.plaf.AndroidLookAndFeel
+net/yura/android/io/StorageAccessConnection.java
+ net.yura.android.io.StorageAccessConnection
+ net.yura.android.io.StorageAccessConnection$CursorEnumeration
+javax/microedition/amms/MediaProcessor.java
+ javax.microedition.amms.MediaProcessor
+javax/microedition/rms/RecordStoreNotFoundException.java
+ javax.microedition.rms.RecordStoreNotFoundException
+javax/microedition/media/control/GUIControl.java
+ javax.microedition.media.control.GUIControl
+javax/microedition/pim/ContactList.java
+ javax.microedition.pim.ContactList
+net/yura/android/lcdui/FontManager.java
+ net.yura.android.lcdui.FontManager
+javax/microedition/media/control/MetaDataControl.java
+ javax.microedition.media.control.MetaDataControl
+net/yura/android/plaf/AndroidSprite.java
+ net.yura.android.plaf.AndroidSprite
+javax/bluetooth/UUID.java
+ javax.bluetooth.UUID
+javax/obex/HeaderSet.java
+ javax.obex.HeaderSet
+javax/microedition/media/Manager.java
+ javax.microedition.media.Manager
+javax/microedition/media/control/RecordControl.java
+ javax.microedition.media.control.RecordControl
+net/yura/android/AndroidPreferences.java
+ net.yura.android.AndroidPreferences
+net/yura/android/push/FCMServerUtilities.java
+ net.yura.android.push.FCMServerUtilities
+ net.yura.android.push.FCMServerUtilities$1
+ net.yura.android.push.FCMServerUtilities$2
+net/yura/android/messaging/MessageImpl.java
+ net.yura.android.messaging.MessageImpl
+it/gerdavax/android/bluetooth/LocalBluetoothDeviceListener.java
+ it.gerdavax.android.bluetooth.LocalBluetoothDeviceListener

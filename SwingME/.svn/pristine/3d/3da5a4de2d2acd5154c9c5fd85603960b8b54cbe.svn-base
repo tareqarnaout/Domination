@@ -1,0 +1,35 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+// can not do this as this is already name of root project
+// and then one jar with override the other one, so we will lose one
+//archivesBaseName = 'SwingMETest'
+
+application {
+    mainClassName = 'org.me4se.MIDletRunner'
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': project.mainClassName,
+                'MIDlet-1': 'SwingME Test,,net.yura.mobile.test.MyMidlet'
+        )
+    }
+}
+
+run {
+    args 'net.yura.mobile.test.MyMidlet'
+}
+
+dependencies {
+    implementation rootProject
+    implementation fileTree(dir: '../lib', include: ['midletrunner.jar','m3gbasic.jar','opt.jar'])
+}

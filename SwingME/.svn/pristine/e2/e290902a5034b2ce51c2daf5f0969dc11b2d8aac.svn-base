@@ -1,0 +1,51 @@
+buildscript {
+    repositories {
+        jcenter()
+        mavenLocal()
+    }
+    dependencies {
+        // Multi-OS Engine plugin
+        // when this is updated you need to run: "./gradlew moeUpdateXcodeSettings"
+        classpath group: 'org.multi-os-engine', name: 'moe-gradle', version: '1.10.2'
+    }
+}
+
+// Apply plugins
+apply plugin: 'moe'
+
+// Set source and target to Java 8
+sourceCompatibility = "1.8"
+targetCompatibility = "1.8"
+
+// Set maven repository
+repositories {
+    jcenter()
+    mavenLocal()
+}
+
+// Exclude all files from Gradle's test runner
+test { exclude '**' }
+
+// Setup Multi-OS Engine
+moe {
+    xcode {
+        project 'xcode/SwingMEDemo.xcodeproj'
+        mainTarget 'SwingMEDemo'
+        testTarget 'SwingMEDemo-Test'
+    }
+}
+
+moeMainReleaseProGuard {
+    appendCfgFile "../../iOSME/proguard.append.cfg"
+}
+moeMainDebugProGuard {
+    appendCfgFile "../../iOSME/proguard.append.cfg"
+}
+moeTestDebugProGuard {
+    appendCfgFile "../../iOSME/proguard.append.cfg"
+}
+
+dependencies {
+    implementation rootProject
+    implementation project(":iOSME")
+}

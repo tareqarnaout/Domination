@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.swingme</groupId>
+    <artifactId>swingme-binding-desktop</artifactId>
+    <version>4.1.0</version>
+    <packaging>pom</packaging>
+
+  <name>yura.net SwingME Desktop binding</name>
+  <description>
+    BOM to allows SwingME apps to run with Java SE on Mac, Windows and Linux.
+  </description>
+  <url>http://swingme.org/</url>
+
+  <licenses>
+    <license>
+      <name>LGPL 3.0</name>
+      <url>https://www.gnu.org/licenses/lgpl-3.0.html</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.swingme</groupId>
+            <artifactId>me4se-midletrunner</artifactId>
+            <version>4.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.swingme</groupId>
+            <artifactId>me4se-image-support</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.googlecode.soundlibs</groupId>
+            <artifactId>jlayer</artifactId>
+            <version>1.0.1.4</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>junit</groupId>
+                    <artifactId>junit</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.googlecode.soundlibs</groupId>
+            <artifactId>tritonus-share</artifactId>
+            <version>0.3.7.4</version>
+        </dependency>
+        <dependency>
+            <groupId>com.googlecode.soundlibs</groupId>
+            <artifactId>mp3spi</artifactId>
+            <version>1.9.5.4</version>
+        </dependency>
+    </dependencies>
+
+  <scm>
+    <connection>scm:svn:https://svn.code.sf.net/p/swingme/code/me4se</connection>
+    <developerConnection>scm:svn:https://svn.code.sf.net/p/swingme/code/me4se</developerConnection>
+    <url>https://sourceforge.net/p/swingme/code/HEAD/tree/me4se</url>
+  </scm>
+
+  <developers>
+    <developer>
+      <name>Yura</name>
+      <organization>yura.net</organization>
+      <organizationUrl>http://yura.net/</organizationUrl>
+    </developer>
+  </developers>
+
+</project>

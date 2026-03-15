@@ -1,0 +1,216 @@
+buildscript {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        google()
+    }
+    dependencies {
+        // 3.3.3 is the last version that will load in Android Studio 3.2.1
+        // AS 3.2.1 is the last version that will support the theme editor
+        classpath 'com.android.tools.build:gradle:3.3.3'
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
+apply plugin: 'signing'
+
+// this is needed or the android plugin cant find its dependencies
+allprojects {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        google()
+    }
+}
+
+android {
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        encoding = 'cp1252'
+    }
+    // updating to 35 may require a update of the gradle plugin!!
+    // 31+ does not support gradle 6 at all, ONLY gradle 4 and 7+ is supported!
+    compileSdkVersion 34
+    buildToolsVersion '34.0.0'
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src_Android','src_JSR120_SMS','src_JSR135_Multimedia','src_JSR179_Location','src_JSR184_3D','src_JSR234_Advanced_Multimedia','src_JSR82_Bluetooth','src_MIDP','src_SwingME_plaf']
+            res.srcDirs = ['res']
+        }
+        test {
+            java.srcDirs = ['test']
+        }
+    }
+    defaultConfig {
+        minSdkVersion 4
+    }
+    packagingOptions {
+        exclude 'META-INF/LICENSE.md'
+        exclude 'META-INF/LICENSE-notice.md'
+    }
+}
+
+dependencies {
+    api project(":SwingME")
+    implementation 'com.google.firebase:firebase-messaging:21.0.1'
+
+    // 5.11.4 is the last version that works with gradle 4
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.4'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.11.4'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+group = 'org.swingme'
+version = '1.1.0'
+
+// Sources jar
+task sourcesJar(type: Jar) {
+    //archiveClassifier.set('sources')
+    classifier = 'sources'
+    from android.sourceSets.main.java.srcDirs
+}
+
+task javadoc(type: Javadoc) {
+    options.encoding = 'cp1252'
+    options.addBooleanOption('Xdoclint:none', true)
+    source = android.sourceSets.main.java.srcDirs
+    classpath += files(android.getBootClasspath())
+    include "**/**.java"
+    // Add other needed classpath entries here
+
+    // Optional: configure links to Android docs etc.
+}
+
+// Javadoc jar
+task javadocJar(type: Jar, dependsOn: javadoc) {
+    //archiveClassifier.set('javadoc')
+    classifier = 'javadoc'
+    from tasks.javadoc.destinationDir
+}
+
+// from: https://developer.android.com/build/publish-library/upload-library
+// to create maven central deployment run './gradlew generateRepo'
+// to install to local maven: './gradlew publishToMavenLocal'
+publishing {
+    publications {
+        release(MavenPublication) {
+            artifactId = 'swingme-binding-android'
+
+            pom {
+                packaging = 'aar'
+                name.set('Swingme Binding Android')
+                description.set('Binding to allow SwingME app to run natively on android')
+                url.set('http://swingme.org')
+
+                licenses {
+                    license {
+                        name.set('LGPL 3.0')
+                        url.set('https://www.gnu.org/licenses/lgpl-3.0.html')
+                    }
+                }
+
+                developers {
+                    developer {
+                        name.set('Yura')
+                        email.set('yura@yura.net')
+                        organizationUrl.set('http://yura.net/')
+                    }
+                }
+
+                scm {
+                    connection.set('scm:svn:https://svn.code.sf.net/p/swingme/code/AndroidME')
+                    developerConnection.set('scm:svn:https://svn.code.sf.net/p/swingme/code/AndroidME')
+                    url.set('https://sourceforge.net/p/swingme/code/HEAD/tree/AndroidME')
+                }
+
+                // Add dependencies from project to POM
+                withXml {
+                    def dependenciesNode = asNode().appendNode('dependencies')
+                    // WARNING!! this ONLY includes 'implementation' dependencies, and NOT 'api' ones!!
+                    configurations.implementation.allDependencies.each { dep ->
+                        if (dep.group && dep.name && dep.version) {
+                            if (dep.name.equalsIgnoreCase('swingme')) {
+                                // this is part of 'project(":SwingME")' but we need to add it manually here
+                                def swingmeNode = dependenciesNode.appendNode('dependency')
+                                swingmeNode.appendNode('groupId', 'org.swingme')
+                                swingmeNode.appendNode('artifactId', 'swingme')
+                                swingmeNode.appendNode('version', '1.8.1')
+                            }
+                            else {
+                                def dependencyNode = dependenciesNode.appendNode('dependency')
+                                dependencyNode.appendNode('groupId', dep.group)
+                                dependencyNode.appendNode('artifactId', dep.name)
+                                dependencyNode.appendNode('version', dep.version)
+                            }
+                        }
+                    }
+                }
+            }
+
+            artifact sourcesJar
+            artifact javadocJar
+
+            // docs says to do this, but this does not seem to work on this version of gradle
+            //afterEvaluate {
+            //    from components.release
+            //}
+            // from components.release seems to not work, so referencing actual aar
+            artifact("$buildDir/outputs/aar/$project.name-release.aar")
+        }
+    }
+
+    // from: https://developer.android.com/build/publish-library/upload-library
+    repositories {
+        maven {
+            name = 'myrepo'
+            url = layout.buildDirectory.dir("repo")
+        }
+    }
+}
+
+// IF SUDDENLY AND FOR NO REASON SINGING STOPS WORKING
+// RUN: './gradlew --stop'
+
+// ATTENTION!! you MUST set 'signing.gnupg.passphrase' in your 'gradle.properties' (NOT local.properties)
+// optionally you can also set 'signing.gnupg.keyName'
+
+// for full list of properties look in: https://github.com/gradle/gradle/blob/master/platforms/software/signing/src/main/java/org/gradle/security/internal/gnupg/GnupgSignatoryFactory.java
+// and how to use them look in: https://github.com/gradle/gradle/blob/v4.10.1/subprojects/signing/src/main/java/org/gradle/plugins/signing/signatory/internal/gnupg/GnupgSignatory.java
+
+// change command to 'gpg', as default seems to be 'gpg2'
+ext["signing.gnupg.executable"] = "gpg"
+// ext["signing.gnupg.useLegacyGpg"] = "true" // NOT NEEDED
+
+signing {
+    useGpgCmd()
+    sign publishing.publications.release
+}
+
+// from: https://developer.android.com/build/publish-library/upload-library
+// we HAVE to have "enableFeaturePreview('STABLE_PUBLISHING')" in the settings.gradle or this will not work
+tasks.register('generateRepo', Zip) {
+    def publishTask = tasks.named('publishReleasePublicationToMyrepoRepository')
+    // into 'mylibrary' // maven cetral does not like this
+    from publishTask.map { it.getRepository().getUrl() }
+    // archiveFileName.set in newer versions of gradle
+    archiveName = "swingme-binding-android-${version}.zip"
+}
+
+afterEvaluate {
+    tasks.getByName('publishReleasePublicationToMyrepoRepository') {
+        dependsOn 'assembleRelease'
+    }
+    tasks.getByName('publishToMavenLocal') {
+        dependsOn 'assembleRelease'
+    }
+    tasks.getByName('generateRepo') {
+        dependsOn 'publishReleasePublicationToMyrepoRepository'
+    }
+}

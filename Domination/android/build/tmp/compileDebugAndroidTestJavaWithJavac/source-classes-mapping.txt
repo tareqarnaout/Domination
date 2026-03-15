@@ -1,0 +1,2 @@
+net/yura/domination/test/BuildConfig.java
+ net.yura.domination.test.BuildConfig

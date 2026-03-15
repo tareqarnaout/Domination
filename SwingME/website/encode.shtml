@@ -1,0 +1,443 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<title>Util ME</title>
+<style type="text/css">
+ <!--
+
+.good {
+    background: none repeat scroll 0% 0% rgb(144, 255, 144);
+    text-align: center;
+}
+
+.bad {
+    background: none repeat scroll 0% 0% rgb(255, 144, 144);
+    text-align: center;
+}
+
+.partial {
+    background: none repeat scroll 0% 0% rgb(255, 255, 187);
+    text-align: center;
+}
+
+ //-->
+</style>
+
+
+
+
+</head>
+<body>
+<a href="index.shtml">home</a>
+
+<h1>Serialization and Marshalling in UtilME</h1>
+
+<blockquote>
+
+<p>
+There are 5 ways to Serialize/Marshall data in UtilME;
+</p>
+<ul>
+<li><a href="#xml">XML</a></li>
+<li><a href="#bin">Binary</a></li>
+<li><a href="#json">JSON</a></li>
+<li><a href="#proto">Google Protocol Buffers</a></li>
+<li><a href="#csv">CSV</a></li>
+</ul>
+Any of these can be used for sending data over a network using http/https or Socket connection such as <a href="doc/index.html?net/yura/mobile/io/SocketClient.html">SocketClient</a> or for saving data into <a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/io/ByteArrayOutputStream.html">ByteArrayOutputStream</a> for saving to the RMS.<br />
+Object that are supported out of the box:
+<ul>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Boolean.html">Boolean</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Byte.html">Byte</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Character.html">Character</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Double.html">Double</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Float.html">Float</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Integer.html">Integer</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Long.html">Long</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/Short.html">Short</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/lang/String.html">String</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/util/Vector.html">Vector</a></li>
+<li><a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/util/Hashtable.html">Hashtable</a></li>
+<li>any Object[]</li>
+<li>byte[] (only BinUtil and ProtoUtil or inside objects in XMLUtil using base64 encoding)</li>
+<li>null</li>
+</ul>
+
+NOT supported:
+<ul>
+<li>circular references</li>
+<li>arrays of primitives other then byte[]</li>
+</ul>
+<p>
+All 5 methods encode straight into a <a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/io/OutputStream.html">OutputStream</a> and decode straight from a <a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/io/InputStream.html">InputStream</a>, and at NO POINT create byte arrays or ByteArrayOutputStream. This means that memory usage and memory fragmentation is kept to a minimum.<br />
+There are also 4 'Code Generators' for generating code to support none standard java objects,
+They can be found in the <b>ToolsME</b> repository (https://swingme.svn.sourceforge.net/svnroot/swingme/ToolsME).
+</p>
+
+
+
+
+
+
+
+
+<table border=1 width="90%">
+  <caption>comparison</caption>
+  <tr>
+    <th></th>
+    <th>Small</th>
+    <th>Fast</th>
+    <th>Forward Compatible</th>
+    <th>Backwards Compatible</th>
+    <th>Human-readable</th>
+  </tr>
+  <tr>
+    <td>XML</td>
+    <td class="bad">No</td>
+    <td class="bad">No</td>
+    <td class="good">Yes</td>
+    <td class="good">Yes</td>
+    <td class="good">Yes</td>
+  </tr>
+  <tr>
+    <td>JSON</td>
+    <td class="bad">No</td>
+    <td class="bad">No</td>
+    <td class="good">Yes</td>
+    <td class="good">Yes</td>
+    <td class="good">Yes</td>
+  </tr>
+  <tr>
+    <td>Java Binary</td>
+    <td class="good">Yes</td>
+    <td class="good">Yes</td>
+    <td class="bad">No</td>
+    <td class="bad">No</td>
+    <td class="bad">No</td>
+  </tr>
+  <tr>
+    <td>ProtoBuf</td>
+    <td class="good">Yes</td>
+    <td class="bad">No</td>
+    <td class="partial"><abbr title="in Google-official implementation new enums that are added will break old code">Yes (only this implementation)</abbr></td>
+    <td class="good"><a href="http://code.google.com/apis/protocolbuffers/docs/proto.html#updating">Yes</a></td>
+    <td class="bad">No</td>
+  </tr>
+</table>
+
+
+
+
+
+
+
+
+</blockquote>
+
+
+
+<h2><a name="xml">XML Util</a></h2>
+
+<blockquote>
+
+<a href="doc/index.html?net/yura/mobile/io/XMLUtil.html">XMLUtil.java</a>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>Example socket client using XMLUtil</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">01</font>&nbsp;<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">MySocketClient&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">SocketClient&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">02</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>private&nbsp;</b></font><font color="#000000">XMLUtil&nbsp;access;</font><br />
+<font color="#808080">03</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">connected</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in,&nbsp;OutputStream&nbsp;out</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">04</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">XMLUtil</font><font color="#000000">()</font><font color="#000000">;</font><br />
+<font color="#808080">05</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">06</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">disconnected</font><font color="#000000">()&nbsp;{</font><br />
+<font color="#808080">07</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">;</font><br />
+<font color="#808080">08</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">09</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">write</font><font color="#000000">(</font><font color="#000000">OutputStream&nbsp;out,&nbsp;Object&nbsp;object</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">10</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access.save</font><font color="#000000">(</font><font color="#000000">out,&nbsp;object</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">11</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">12</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#000000">Object&nbsp;read</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">13</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">access.load</font><font color="#000000">(&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">UTF8InputStreamReader</font><font color="#000000">(</font><font color="#000000">in</font><font color="#000000">)&nbsp;)</font><font color="#000000">;</font><br />
+<font color="#808080">14</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">15</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">handleObject</font><font color="#000000">(</font><font color="#000000">Object&nbsp;task</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">16</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">17</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">18</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">updateState</font><font color="#000000">(</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">c</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">19</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">20</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">21</font>&nbsp;<font color="#000000">}</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>ANT Task for generating Marshalling code</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">1</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;taskdef&nbsp;classname=</font><font color="#2a00ff">&#34;net.yura.tools.mobilegen.MobileXmlGen&#34;&nbsp;</font><font color="#000000">classpath=</font><font color="#2a00ff">&#34;./dist/${ant.project.name}.jar&#34;&nbsp;</font><font color="#000000">name=</font><font color="#2a00ff">&#34;gen-xml&#34;</font><font color="#000000">/&gt;</font><br />
+<font color="#808080">2</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;gen-xml</font><br />
+<font color="#808080">3</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">generatedFile=</font><font color="#2a00ff">&#34;${basedir}/src/net/yura/mobile/gen/XMLAccess.java&#34;</font><br />
+<font color="#808080">4</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">classNamesFile=</font><font color="#2a00ff">&#34;${basedir}/generate.properties&#34;</font><font color="#000000">/&gt;</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+</blockquote>
+
+<h2><a name="bin">Bin Util</a></h2>
+
+<blockquote>
+
+<a href="doc/index.html?net/yura/mobile/io/BinUtil.html">BinUtil.java</a>
+<p>
+BinUtil uses <a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/io/DataOutputStream.html">DataOutputStream</a> and <a href="https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/java/io/DataInputStream.html">DataInputStream</a> to write data to the stream.
+</p>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>Example socket client using BinUtil</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">01</font>&nbsp;<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">MySocketClient&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">SocketClient&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">02</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>private&nbsp;</b></font><font color="#000000">BinUtil&nbsp;access;</font><br />
+<font color="#808080">03</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">connected</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in,&nbsp;OutputStream&nbsp;out</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">04</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">BinUtil</font><font color="#000000">()</font><font color="#000000">;</font><br />
+<font color="#808080">05</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">06</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">disconnected</font><font color="#000000">()&nbsp;{</font><br />
+<font color="#808080">07</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">;</font><br />
+<font color="#808080">08</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">09</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">write</font><font color="#000000">(</font><font color="#000000">OutputStream&nbsp;out,&nbsp;Object&nbsp;object</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">10</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access.save</font><font color="#000000">(</font><font color="#000000">out,&nbsp;object</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">11</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">12</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#000000">Object&nbsp;read</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">13</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">access.load</font><font color="#000000">(</font><font color="#000000">in</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">14</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">15</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">handleObject</font><font color="#000000">(</font><font color="#000000">Object&nbsp;task</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">16</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">17</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">18</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">updateState</font><font color="#000000">(</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">c</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">19</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">20</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">21</font>&nbsp;<font color="#000000">}</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>ANT Task for generating Serialization code</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">1</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;taskdef&nbsp;classname=</font><font color="#2a00ff">&#34;net.yura.tools.mobilegen.MobileBinGen&#34;&nbsp;</font><font color="#000000">classpath=</font><font color="#2a00ff">&#34;./dist/${ant.project.name}.jar&#34;&nbsp;</font><font color="#000000">name=</font><font color="#2a00ff">&#34;gen-bin&#34;</font><font color="#000000">/&gt;</font><br />
+<font color="#808080">2</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;gen-bin</font><br />
+<font color="#808080">3</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">generatedFile=</font><font color="#2a00ff">&#34;${basedir}/src/net/yura/mobile/gen/BinAccess.java&#34;</font><br />
+<font color="#808080">4</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">classNamesFile=</font><font color="#2a00ff">&#34;${basedir}/generate.properties&#34;</font><font color="#000000">/&gt;</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+</blockquote>
+
+<h2><a name="json">JSON Util</a></h2>
+
+<blockquote>
+
+<a href="doc/index.html?net/yura/mobile/io/JSONUtil.html">JSONUtil.java</a>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>Example socket client using JSONUtil</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">01</font>&nbsp;<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">MySocketClient&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">SocketClient&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">02</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>private&nbsp;</b></font><font color="#000000">JSONUtil&nbsp;access;</font><br />
+<font color="#808080">03</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">connected</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in,&nbsp;OutputStream&nbsp;out</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">04</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONUtil</font><font color="#000000">()</font><font color="#000000">;</font><br />
+<font color="#808080">05</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">06</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">disconnected</font><font color="#000000">()&nbsp;{</font><br />
+<font color="#808080">07</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">;</font><br />
+<font color="#808080">08</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">09</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">write</font><font color="#000000">(</font><font color="#000000">OutputStream&nbsp;out,&nbsp;Object&nbsp;object</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">10</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access.save</font><font color="#000000">(</font><font color="#000000">out,&nbsp;object</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">11</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">12</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#000000">Object&nbsp;read</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">13</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">access.load</font><font color="#000000">(</font><font color="#000000">in</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">14</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">15</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">handleObject</font><font color="#000000">(</font><font color="#000000">Object&nbsp;task</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">16</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">17</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">18</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">updateState</font><font color="#000000">(</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">c</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">19</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">20</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">21</font>&nbsp;<font color="#000000">}</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>ANT Task for generating Marshalling code</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">1</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;taskdef&nbsp;classname=</font><font color="#2a00ff">&#34;net.yura.tools.mobilegen.MobileJsonGen&#34;&nbsp;</font><font color="#000000">classpath=</font><font color="#2a00ff">&#34;./dist/${ant.project.name}.jar&#34;&nbsp;</font><font color="#000000">name=</font><font color="#2a00ff">&#34;gen-json&#34;</font><font color="#000000">/&gt;</font><br />
+<font color="#808080">2</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;gen-json</font><br />
+<font color="#808080">3</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">generatedFile=</font><font color="#2a00ff">&#34;${basedir}/src/net/yura/mobile/gen/JSONAccess.java&#34;</font><br />
+<font color="#808080">4</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">classNamesFile=</font><font color="#2a00ff">&#34;${basedir}/generate.properties&#34;</font><font color="#000000">/&gt;</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+</blockquote>
+
+<h2><a name="proto">Proto Util</a></h2>
+
+<blockquote>
+
+<a href="doc/index.html?net/yura/mobile/io/ProtoUtil.html">ProtoUtil.java</a>
+
+<p>
+This is a 'bastardized' version of <a href="http://code.google.com/apis/protocolbuffers/docs/overview.html">Google
+Protocol Buffers</a> that allows for Anonymous Objects. No .proto file is needed to read and write basic objects
+using ProtoUtil, but if you would like to allow other objects, and also wants to be able to read and write these
+using the <a href="https://github.com/protocolbuffers/protobuf/blob/main/docs/third_party.md">other implementations</a> you will
+need a proto file that describes the basic types as well as your own objects. The Code Generator will only generate
+ONE class with no inner classes, it will map the 'messages' to Java Objects only if it can find them on the class path
+during the code generation, and if they have get and set methods already that correspond to the members of that messeage.
+If the code generator can not find a java object that correspond to a particular message it will map it using a hashtable
+with keys being the strings that are the names of the members. Currently does not support packed arrays, but may do some day.
+</p>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>base .proto file</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#000000">message&nbsp;</font><font color="#000000">Object&nbsp;</font><font color="#000000">{</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional int32 int&nbsp;=&nbsp;</font><font color="#990000">1</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional double double&nbsp;=&nbsp;</font><font color="#990000">2</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional float float&nbsp;=&nbsp;</font><font color="#990000">3</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional bool boolean&nbsp;=&nbsp;</font><font color="#990000">4</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional string string&nbsp;=&nbsp;</font><font color="#990000">5</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional int32 short&nbsp;=&nbsp;</font><font color="#990000">6</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional int64 long&nbsp;=&nbsp;</font><font color="#990000">7</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional int32 char&nbsp;=&nbsp;</font><font color="#990000">8</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional int32 byte&nbsp;=&nbsp;</font><font color="#990000">9</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional Vector vector&nbsp;=&nbsp;</font><font color="#990000">10</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional Vector array&nbsp;=&nbsp;</font><font color="#990000">11</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional Hashtable hashtable&nbsp;=&nbsp;</font><font color="#990000">12</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional bytes bytes&nbsp;=&nbsp;</font><font color="#990000">13</font><font color="#000000">;</font><br />
+<br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">optional YourObject your_object&nbsp;=&nbsp;</font><font color="#990000">21</font><font color="#000000">;</font><br />
+<font color="#000000">}</font><br />
+<font color="#000000">message&nbsp;Vector&nbsp;</font><font color="#000000">{</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">repeated&nbsp;Object&nbsp;elements&nbsp;=&nbsp;</font><font color="#990000">1</font><font color="#000000">;</font><br />
+<font color="#000000">}</font><br />
+<font color="#000000">message&nbsp;Hashtable&nbsp;</font><font color="#000000">{</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">repeated&nbsp;KeyValue&nbsp;mappings&nbsp;=&nbsp;</font><font color="#990000">1</font><font color="#000000">;</font><br />
+<font color="#000000">}</font><br />
+<font color="#000000">message&nbsp;KeyValue&nbsp;</font><font color="#000000">{</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">required&nbsp;Object&nbsp;key&nbsp;=&nbsp;</font><font color="#990000">1</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">required&nbsp;Object&nbsp;value&nbsp;=&nbsp;</font><font color="#990000">2</font><font color="#000000">;</font><br />
+<font color="#000000">}</font><br />
+<br />
+<font color="#000000">message&nbsp;YourObject&nbsp;</font><font color="#000000">{</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">required&nbsp;string&nbsp;name&nbsp;=&nbsp;</font><font color="#990000">1</font><font color="#000000">;</font><br />
+<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">required&nbsp;int32&nbsp;age&nbsp;=&nbsp;</font><font color="#990000">2</font><font color="#000000">;</font><br />
+<font color="#000000">}</font><br />
+<font color="#000000">...</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>Example socket client using ProtoUtil</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">01</font>&nbsp;<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">MySocketClient&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">SocketClient&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">02</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>private&nbsp;</b></font><font color="#000000">ProtoUtil&nbsp;access;</font><br />
+<font color="#808080">03</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">connected</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in,&nbsp;OutputStream&nbsp;out</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">04</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">ProtoUtil</font><font color="#000000">()</font><font color="#000000">;</font><br />
+<font color="#808080">05</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">06</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">disconnected</font><font color="#000000">()&nbsp;{</font><br />
+<font color="#808080">07</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access&nbsp;=&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">;</font><br />
+<font color="#808080">08</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">09</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">write</font><font color="#000000">(</font><font color="#000000">OutputStream&nbsp;out,&nbsp;Object&nbsp;object</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">10</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">DataOutputStream&nbsp;dout&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">DataOutputStream</font><font color="#000000">(</font><font color="#000000">out</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">11</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">size&nbsp;=&nbsp;access.computeAnonymousObjectSize</font><font color="#000000">(</font><font color="#000000">object</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">12</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">dout.writeInt</font><font color="#000000">(</font><font color="#000000">size</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">13</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">dout.flush</font><font color="#000000">()</font><font color="#000000">;</font><br />
+<font color="#808080">14</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">access.save</font><font color="#000000">(</font><font color="#000000">out,&nbsp;object</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">15</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">16</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#000000">Object&nbsp;read</font><font color="#000000">(</font><font color="#000000">InputStream&nbsp;in</font><font color="#000000">)&nbsp;</font><font color="#7f0055"><b>throws&nbsp;</b></font><font color="#000000">IOException&nbsp;</font><font color="#000000">{</font><br />
+<font color="#808080">17</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">DataInputStream&nbsp;din&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">DataInputStream</font><font color="#000000">(</font><font color="#000000">in</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">18</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">size&nbsp;=&nbsp;din.readInt</font><font color="#000000">()</font><font color="#000000">;</font><br />
+<font color="#808080">19</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">access.load</font><font color="#000000">(&nbsp;</font><font color="#000000">in,&nbsp;size&nbsp;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+<font color="#808080">20</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">21</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">handleObject</font><font color="#000000">(</font><font color="#000000">Object&nbsp;task</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">22</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">23</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">24</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>protected&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">updateState</font><font color="#000000">(</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">c</font><font color="#000000">)&nbsp;{</font><br />
+<font color="#808080">25</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;TODO</font><br />
+<font color="#808080">26</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+<font color="#808080">27</font>&nbsp;<font color="#000000">}</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+<caption>ANT Task for generating Serialization code</caption>
+   <tr>
+  <!-- start source code -->
+   <td nowrap="nowrap" valign="top" align="left">
+    <code>
+<font color="#808080">1</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;taskdef&nbsp;classname=</font><font color="#2a00ff">&#34;net.yura.tools.mobilegen.MobileProtoGen&#34;&nbsp;</font><font color="#000000">classpath=</font><font color="#2a00ff">&#34;./dist/${ant.project.name}.jar&#34;&nbsp;</font><font color="#000000">name=</font><font color="#2a00ff">&#34;gen-proto&#34;</font><font color="#000000">/&gt;</font><br />
+<font color="#808080">2</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;gen-proto</font><br />
+<font color="#808080">3</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">protoSource=</font><font color="#2a00ff">&#34;${basedir}/test.proto&#34;</font><br />
+<font color="#808080">4</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">objectPackage=</font><font color="#2a00ff">&#34;net.yura.tools.mobilegen.model&#34;</font><br />
+<font color="#808080">5</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">outputPackage=</font><font color="#2a00ff">&#34;net.yura.mobile.gen&#34;</font><br />
+<font color="#808080">6</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">outputClass=</font><font color="#2a00ff">&#34;ProtoAccess&#34;</font><br />
+<font color="#808080">7</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">sourceRoot=</font><font color="#2a00ff">&#34;${basedir}/src&#34;</font><font color="#000000">/&gt;</font><br />
+<font color="#808080">8</font>&nbsp;<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">&lt;/target&gt;</font></code>
+    
+   </td>
+  <!-- end source code -->
+   </tr>
+</table>
+
+</blockquote>
+
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+allprojects {
+    repositories {
+        mavenCentral()
+        jcenter()
+        google()
+    }
+}
+
+
+apply plugin: 'java-library'
+
+compileJava {
+    targetCompatibility = 1.7
+    sourceCompatibility = 1.7
+    options.encoding = "cp1252"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = ['resources']
+        }
+    }
+}
+
+dependencies {
+    implementation project(":SwingME")
+
+    // these are needed for compile only, the actual versions used are specific to android/ios
+    // opt.jar is only needed for net.yura.mobile.test.BlueToothTest
+    compileOnly fileTree(dir: 'lib', include: ['midletrunner.jar', 'opt.jar'])
+}

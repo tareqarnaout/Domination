@@ -1,0 +1,403 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<title>Hello World in Swing ME</title>
+  <style type="text/css">
+    <!--code { font-family: Courier New, Courier; font-size: 10pt; margin: 0px; }-->
+    
+        table.diff {font-family:Courier; border:medium;}
+        .diff_header {background-color:#e0e0e0}
+        td.diff_header {text-align:right}
+        .diff_next {background-color:#c0c0c0}
+        .diff_add {background-color:#aaffaa}
+        .diff_chg {background-color:#ffff77}
+        .diff_sub {background-color:#ffaaaa}
+
+    
+  </style>
+</head>
+<body>
+<h1>Hello World in SwingME</h1>
+
+<blockquote>
+
+<p>
+Here is a hello world app written in Swing and SwingME side by side, as you can see they are almost the same
+</p>
+
+
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+   <tr>
+     <td>
+     Hello World Swing
+     </td>
+     <td>
+     Hello World SwingME
+     </td>
+   </tr>
+   <tr>
+     <td nowrap="nowrap" valign="top" align="left">
+
+
+
+
+<pre><span style='color: Teal; background-color: '>  1</span> <span style=' color: Blue;'>package</span> hello.world;
+<span style='color: Teal; background-color: '>  2</span> 
+<span style='color: Teal; background-color: '>  3</span> <span style=' color: Blue;'>import</span> java.awt.event.ActionListener;
+<span style='color: Teal; background-color: '>  4</span> <span style=' color: Blue;'>import</span> javax.swing.UIManager;
+<span style='color: Teal; background-color: '>  5</span> <span style=' color: Blue;'>import</span> javax.swing.JButton;
+<span style='color: Teal; background-color: '>  6</span> <span style=' color: Blue;'>import</span> javax.swing.JFrame;
+<span style='color: Teal; background-color: '>  7</span> <span style=' color: Blue;'>import</span> javax.swing.JLabel;
+<span style='color: Teal; background-color: '>  8</span> <span style=' color: Blue;'>import</span> javax.swing.JPanel;
+<span style='color: Teal; background-color: '>  9</span> <span style=' color: Blue;'>import</span> java.awt.event.KeyEvent;
+<span style='color: Teal; background-color: '> 10</span> <span style=' color: Blue;'>import</span> com.sun.java.swing.plaf.nimbus.NimbusLookAndFeel;
+<span style='color: Teal; background-color: '> 11</span> <span style=' color: Blue;'>import</span> java.awt.BorderLayout;
+<span style='color: Teal; background-color: '> 12</span> <span style=' color: Blue;'>import</span> java.awt.event.ActionEvent;
+<span style='color: Teal; background-color: '> 13</span> 
+<span style='color: Teal; background-color: '> 14</span> <span style=' color: Green;'>/**
+<span style='color: Teal; background-color: '> 15</span>  * @author Yura Mamyrin
+<span style='color: Teal; background-color: '> 16</span>  */</span>
+<span style='color: Teal; background-color: '> 17</span> <span style=' color: Blue;'>public</span> <span style=' color: Blue;'>class</span> HelloWorld {
+<span style='color: Teal; background-color: '> 18</span> 
+<span style='color: Teal; background-color: '> 19</span>     <span style=' color: Blue;'>public</span> <span style=' color: Blue;'>static</span> <span style=' color: Blue;'>void</span> main(String[] args) <span style=' color: Blue;'>throws</span> Exception {
+<span style='color: Teal; background-color: '> 20</span> 
+<span style='color: Teal; background-color: '> 21</span>         UIManager.setLookAndFeel( <span style=' color: Blue;'>new</span> NimbusLookAndFeel() );
+<span style='color: Teal; background-color: '> 22</span> 
+<span style='color: Teal; background-color: '> 23</span>         JFrame frame = <span style=' color: Blue;'>new</span> JFrame(<span style=' color: Maroon;'>"Swing app"</span>);
+<span style='color: Teal; background-color: '> 24</span> 
+<span style='color: Teal; background-color: '> 25</span>         frame.getContentPane().add( <span style=' color: Blue;'>new</span> JLabel(<span style=' color: Maroon;'>"Hello World"</span>) );
+<span style='color: Teal; background-color: '> 26</span> 
+<span style='color: Teal; background-color: '> 27</span>         JButton exit = <span style=' color: Blue;'>new</span> JButton(<span style=' color: Maroon;'>"Exit"</span>);
+<span style='color: Teal; background-color: '> 28</span>         exit.addActionListener( <span style=' color: Blue;'>new</span> ActionListener() {
+<span style='color: Teal; background-color: '> 29</span>             <span style=' color: Blue;'>public</span> <span style=' color: Blue;'>void</span> actionPerformed(ActionEvent e) {
+<span style='color: Teal; background-color: '> 30</span>                 System.exit(<span style=' color: Maroon;'>0</span>);
+<span style='color: Teal; background-color: '> 31</span>             }
+<span style='color: Teal; background-color: '> 32</span>         });
+<span style='color: Teal; background-color: '> 33</span>         exit.setMnemonic( KeyEvent.VK_X ); <span style=' color: Green;'>// press Alt+X to exit</span>
+<span style='color: Teal; background-color: '> 34</span> 
+<span style='color: Teal; background-color: '> 35</span>         JPanel panel = <span style=' color: Blue;'>new</span> JPanel();
+<span style='color: Teal; background-color: '> 36</span>         panel.add(exit);
+<span style='color: Teal; background-color: '> 37</span>         frame.getContentPane().add( panel, BorderLayout.SOUTH );
+<span style='color: Teal; background-color: '> 38</span> 
+<span style='color: Teal; background-color: '> 39</span>         <span style=' color: Green;'>//frame.pack(); // shrink to the smallest size</span>
+<span style='color: Teal; background-color: '> 40</span>         <span style=' color: Green;'>//frame.setLocationRelativeTo(null); // center</span>
+<span style='color: Teal; background-color: '> 41</span> 
+<span style='color: Teal; background-color: '> 42</span>         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+<span style='color: Teal; background-color: '> 43</span>         frame.setVisible(<span style=' color: Maroon;'>true</span>);
+<span style='color: Teal; background-color: '> 44</span>     }
+<span style='color: Teal; background-color: '> 45</span> }
+<span style='color: Teal; background-color: '> 46</span> </pre>
+
+
+
+</td>
+<td nowrap="nowrap" valign="top" align="left">
+
+
+
+<pre><span style='color: Teal; background-color: '>  1</span> <span style=' color: Blue;'>package</span> hello.world;
+<span style='color: Teal; background-color: '>  2</span> 
+<span style='color: Teal; background-color: '>  3</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.ActionListener;
+<span style='color: Teal; background-color: '>  4</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.Application;
+<span style='color: Teal; background-color: '>  5</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.DesktopPane;
+<span style='color: Teal; background-color: '>  6</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.components.Button;
+<span style='color: Teal; background-color: '>  7</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.components.Frame;
+<span style='color: Teal; background-color: '>  8</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.components.Label;
+<span style='color: Teal; background-color: '>  9</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.components.Panel;
+<span style='color: Teal; background-color: '> 10</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.KeyEvent;
+<span style='color: Teal; background-color: '> 11</span> <span style=' color: Blue;'>import</span> net.yura.mobile.gui.plaf.nimbus.NimbusLookAndFeel;
+<span style='color: Teal; background-color: '> 12</span> <span style=' color: Blue;'>import</span> javax.microedition.lcdui.Graphics;
+<span style='color: Teal; background-color: '> 13</span> 
+<span style='color: Teal; background-color: '> 14</span> <span style=' color: Green;'>/**
+<span style='color: Teal; background-color: '> 15</span>  * @author Yura Mamyrin
+<span style='color: Teal; background-color: '> 16</span>  */</span>
+<span style='color: Teal; background-color: '> 17</span> <span style=' color: Blue;'>public</span> <span style=' color: Blue;'>class</span> HelloWorld <span style=' color: Blue;'>extends</span> Application {
+<span style='color: Teal; background-color: '> 18</span> 
+<span style='color: Teal; background-color: '> 19</span>     <span style=' color: Blue;'>protected</span> <span style=' color: Blue;'>void</span> initialize(DesktopPane dp) {
+<span style='color: Teal; background-color: '> 20</span> 
+<span style='color: Teal; background-color: '> 21</span>         dp.setLookAndFeel( <span style=' color: Blue;'>new</span> NimbusLookAndFeel() );
+<span style='color: Teal; background-color: '> 22</span> 
+<span style='color: Teal; background-color: '> 23</span>         Frame frame = <span style=' color: Blue;'>new</span> Frame(<span style=' color: Maroon;'>"SwingME app"</span>);
+<span style='color: Teal; background-color: '> 24</span> 
+<span style='color: Teal; background-color: '> 25</span>         frame.getContentPane().add( <span style=' color: Blue;'>new</span> Label(<span style=' color: Maroon;'>"Hello World"</span>) );
+<span style='color: Teal; background-color: '> 26</span> 
+<span style='color: Teal; background-color: '> 27</span>         Button exit = <span style=' color: Blue;'>new</span> Button(<span style=' color: Maroon;'>"Exit"</span>);
+<span style='color: Teal; background-color: '> 28</span>         exit.addActionListener(<span style=' color: Blue;'>new</span> ActionListener() {
+<span style='color: Teal; background-color: '> 29</span>             <span style=' color: Blue;'>public</span> <span style=' color: Blue;'>void</span> actionPerformed(String arg0) {
+<span style='color: Teal; background-color: '> 30</span>                 Application.exit();
+<span style='color: Teal; background-color: '> 31</span>             }
+<span style='color: Teal; background-color: '> 32</span>         });
+<span style='color: Teal; background-color: '> 33</span>         exit.setMnemonic( KeyEvent.KEY_END ); <span style=' color: Green;'>// press Esc to exit</span>
+<span style='color: Teal; background-color: '> 34</span> 
+<span style='color: Teal; background-color: '> 35</span>         Panel panel = <span style=' color: Blue;'>new</span> Panel();
+<span style='color: Teal; background-color: '> 36</span>         panel.add(exit);
+<span style='color: Teal; background-color: '> 37</span>         frame.getContentPane().add( panel, Graphics.BOTTOM );
+<span style='color: Teal; background-color: '> 38</span> 
+<span style='color: Teal; background-color: '> 39</span>         <span style=' color: Green;'>//frame.pack(); // shrink to the smallest size</span>
+<span style='color: Teal; background-color: '> 40</span>         <span style=' color: Green;'>//frame.setLocationRelativeTo(null); // center</span>
+<span style='color: Teal; background-color: '> 41</span> 
+<span style='color: Teal; background-color: '> 42</span>         frame.setMaximum(<span style=' color: Maroon;'>true</span>);
+<span style='color: Teal; background-color: '> 43</span>         frame.setVisible(<span style=' color: Maroon;'>true</span>);
+<span style='color: Teal; background-color: '> 44</span>     }
+<span style='color: Teal; background-color: '> 45</span> }
+<span style='color: Teal; background-color: '> 46</span> </pre>
+
+
+</td>
+</tr>
+
+</table>
+
+
+
+<!--
+    
+    <table class="diff" id="difflib_chg_to0__top"
+           cellspacing="0" cellpadding="0" rules="groups" >
+        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
+        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
+        <thead><tr><th class="diff_next"><br /></th><th colspan="2" class="diff_header">Hello World Swing</th><th class="diff_next"><br /></th><th colspan="2" class="diff_header">Hello World SwingME</th></tr></thead>
+        <tbody>
+            <tr><td class="diff_next" id="difflib_chg_to0__0"><a href="#difflib_chg_to0__0">f</a></td><td class="diff_header" id="from0_1">1</td><td nowrap="nowrap">package&nbsp;hello.world;</td><td class="diff_next"><a href="#difflib_chg_to0__0">f</a></td><td class="diff_header" id="to0_1">1</td><td nowrap="nowrap">package&nbsp;hello.world;</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_2">2</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_2">2</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__1">n</a></td><td class="diff_header" id="from0_3">3</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;java.awt.event.ActionListener;
+</span></td><td class="diff_next"><a href="#difflib_chg_to0__1">n</a></td><td class="diff_header" id="to0_3">3</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.ActionListener;
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_4">4</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;javax.swing.UIManager;
+
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_4">4</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.DesktopPane;
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_5">5</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;javax.swing.JButton;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_5">5</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.components.Button;
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_6">6</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;javax.swing.JFrame;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_6">6</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.components.Frame;
+
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_7">7</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;javax.swing.JLabel;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_7">7</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.components.Label;
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_8">8</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;javax.swing.JPanel;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_8">8</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.components.Panel;
+</span></td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_9">9</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;java.awt.event.KeyEvent;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_9">9</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.KeyEvent;
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_10">10</td><td nowrap="nowrap">import&nbsp;<span class="diff_chg">com</span>.<span class="diff_chg">s</span>u<span class="diff_chg">n.jav</span>a.<span class="diff_chg">sw</span>i<span class="diff_chg">n</span>g.plaf.nimbus.NimbusLookAndFeel;</td><td class="diff_next"></td><td class="diff_header" id="to0_10">10</td><td nowrap="nowrap">import&nbsp;<span class="diff_chg">net</span>.<span class="diff_chg">y</span>u<span class="diff_chg">r</span>a.<span class="diff_chg">mob</span>i<span class="diff_chg">le.</span>g<span class="diff_add">ui</span>.plaf.nimbus.NimbusLookAndFeel;</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_11">11</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;java.awt.BorderLayout;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_11">11</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;javax.microedition.lcdui.Graphics;
+</span></td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to0__1"></td><td class="diff_header" id="from0_12">12</td><td nowrap="nowrap"><span class="diff_sub">import&nbsp;java.awt.event.ActionEvent;
+</span></td><td class="diff_next"></td><td class="diff_header" id="to0_12">12</td><td nowrap="nowrap"><span class="diff_add">import&nbsp;net.yura.mobile.gui.Midlet;
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_13">13</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_13">13</td><td nowrap="nowrap"></td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__2"></td><td class="diff_header" id="from0_14">14</td><td nowrap="nowrap">/**</td><td class="diff_next"></td><td class="diff_header" id="to0_14">14</td><td nowrap="nowrap">/**</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_15">15</td><td nowrap="nowrap">&nbsp;*&nbsp;@author&nbsp;Yura&nbsp;Mamyrin</td><td class="diff_next"></td><td class="diff_header" id="to0_15">15</td><td nowrap="nowrap">&nbsp;*&nbsp;@author&nbsp;Yura&nbsp;Mamyrin</td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__3"></td><td class="diff_header" id="from0_16">16</td><td nowrap="nowrap">&nbsp;*/</td><td class="diff_next"></td><td class="diff_header" id="to0_16">16</td><td nowrap="nowrap">&nbsp;*/</td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__2">n</a></td><td class="diff_header" id="from0_17">17</td><td nowrap="nowrap">public&nbsp;class&nbsp;HelloWorld&nbsp;{</td><td class="diff_next"><a href="#difflib_chg_to0__2">n</a></td><td class="diff_header" id="to0_17">17</td><td nowrap="nowrap">public&nbsp;class&nbsp;HelloWorld&nbsp;<span class="diff_add">extends&nbsp;Midlet&nbsp;</span>{</td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__4"></td><td class="diff_header" id="from0_18">18</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_18">18</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__3">n</a></td><td class="diff_header" id="from0_19">19</td><td nowrap="nowrap"><span class="diff_sub">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;static&nbsp;void&nbsp;main(String[]&nbsp;args)&nbsp;throws&nbsp;Exception&nbsp;{
+</span></td><td class="diff_next"><a href="#difflib_chg_to0__3">n</a></td><td class="diff_header" id="to0_19">19</td><td nowrap="nowrap"><span class="diff_add">&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;void&nbsp;initialize(DesktopPane&nbsp;dp)&nbsp;{
+
+</span></td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to0__5"></td><td class="diff_header" id="from0_20">20</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_20">20</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__4">n</a></td><td class="diff_header" id="from0_21">21</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_chg">UIManager</span>.setLookAndFeel(&nbsp;new&nbsp;NimbusLookAndFeel()&nbsp;);</td><td class="diff_next"><a href="#difflib_chg_to0__4">n</a></td><td class="diff_header" id="to0_21">21</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_chg">dp</span>.setLookAndFeel(&nbsp;new&nbsp;NimbusLookAndFeel()&nbsp;);</td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__6"></td><td class="diff_header" id="from0_22">22</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_22">22</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__5">n</a></td><td class="diff_header" id="from0_23">23</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_sub">J</span>Frame&nbsp;frame&nbsp;=&nbsp;new&nbsp;<span class="diff_sub">J</span>Frame("Swing&nbsp;app");</td><td class="diff_next"><a href="#difflib_chg_to0__5">n</a></td><td class="diff_header" id="to0_23">23</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Frame&nbsp;frame&nbsp;=&nbsp;new&nbsp;Frame("Swing<span class="diff_add">ME</span>&nbsp;app");</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_24">24</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_24">24</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__6">n</a></td><td class="diff_header" id="from0_25">25</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.getContentPane().add(&nbsp;new&nbsp;<span class="diff_sub">J</span>Label("Hello&nbsp;World")&nbsp;);</td><td class="diff_next"><a href="#difflib_chg_to0__6">n</a></td><td class="diff_header" id="to0_25">25</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.getContentPane().add(&nbsp;new&nbsp;Label("Hello&nbsp;World")&nbsp;);</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_26">26</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_26">26</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__7">n</a></td><td class="diff_header" id="from0_27">27</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_sub">J</span>Button&nbsp;exit&nbsp;=&nbsp;new&nbsp;<span class="diff_sub">J</span>Button("Exit");</td><td class="diff_next"><a href="#difflib_chg_to0__7">n</a></td><td class="diff_header" id="to0_27">27</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Button&nbsp;exit&nbsp;=&nbsp;new&nbsp;Button("Exit");</td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__7"></td><td class="diff_header" id="from0_28">28</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit.addActionListener(<span class="diff_sub">&nbsp;</span>new&nbsp;ActionListener()&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to0_28">28</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit.addActionListener(new&nbsp;ActionListener()&nbsp;{</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_29">29</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;void&nbsp;actionPerformed(<span class="diff_chg">Ac</span>ti<span class="diff_sub">o</span>n<span class="diff_chg">Event&nbsp;e</span>)&nbsp;{</td><td class="diff_next"></td><td class="diff_header" id="to0_29">29</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;void&nbsp;actionPerformed(<span class="diff_chg">S</span>t<span class="diff_add">r</span>in<span class="diff_chg">g&nbsp;arg0</span>)&nbsp;{</td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__8"></td><td class="diff_header" id="from0_30">30</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_chg">Sys</span>t<span class="diff_sub">em</span>.exit(<span class="diff_sub">0</span>);</td><td class="diff_next"></td><td class="diff_header" id="to0_30">30</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_chg">Midle</span>t.exit();</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_31">31</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to0_31">31</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+
+            <tr><td class="diff_next" id="difflib_chg_to0__9"></td><td class="diff_header" id="from0_32">32</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</td><td class="diff_next"></td><td class="diff_header" id="to0_32">32</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__8">n</a></td><td class="diff_header" id="from0_33">33</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit.setMnemonic(&nbsp;KeyEvent.<span class="diff_sub">V</span>K_<span class="diff_chg">X</span>&nbsp;);&nbsp;//&nbsp;press&nbsp;<span class="diff_chg">Alt+X</span>&nbsp;to&nbsp;exit</td><td class="diff_next"><a href="#difflib_chg_to0__8">n</a></td><td class="diff_header" id="to0_33">33</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit.setMnemonic(&nbsp;KeyEvent.K<span class="diff_add">EY</span>_<span class="diff_chg">END</span>&nbsp;);&nbsp;//&nbsp;press&nbsp;<span class="diff_chg">Esc</span>&nbsp;to&nbsp;exit</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_34">34</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_34">34</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__9">n</a></td><td class="diff_header" id="from0_35">35</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="diff_sub">J</span>Panel&nbsp;panel&nbsp;=&nbsp;new&nbsp;<span class="diff_sub">J</span>Panel();</td><td class="diff_next"><a href="#difflib_chg_to0__9">n</a></td><td class="diff_header" id="to0_35">35</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Panel&nbsp;panel&nbsp;=&nbsp;new&nbsp;Panel();</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_36">36</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;panel.add(exit);</td><td class="diff_next"></td><td class="diff_header" id="to0_36">36</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;panel.add(exit);</td></tr>
+            <tr><td class="diff_next" id="difflib_chg_to0__10"><a href="#difflib_chg_to0__10">n</a></td><td class="diff_header" id="from0_37">37</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.getContentPane().add(&nbsp;panel,&nbsp;B<span class="diff_sub">orderLayout.S</span>O<span class="diff_sub">U</span>T<span class="diff_chg">H</span>&nbsp;);</td><td class="diff_next"><a href="#difflib_chg_to0__10">n</a></td><td class="diff_header" id="to0_37">37</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.getContentPane().add(&nbsp;panel,&nbsp;<span class="diff_add">Graphics.</span>BOT<span class="diff_chg">TOM</span>&nbsp;);</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_38">38</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_38">38</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_39">39</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//frame.pack();&nbsp;//&nbsp;shrink&nbsp;to&nbsp;the&nbsp;smallest&nbsp;size</td><td class="diff_next"></td><td class="diff_header" id="to0_39">39</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//frame.pack();&nbsp;//&nbsp;shrink&nbsp;to&nbsp;the&nbsp;smallest&nbsp;size</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_40">40</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//frame.setLocationRelativeTo(null);&nbsp;//&nbsp;center</td><td class="diff_next"></td><td class="diff_header" id="to0_40">40</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//frame.setLocationRelativeTo(null);&nbsp;//&nbsp;center</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_41">41</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_41">41</td><td nowrap="nowrap"></td></tr>
+            <tr><td class="diff_next"><a href="#difflib_chg_to0__top">t</a></td><td class="diff_header" id="from0_42">42</td><td nowrap="nowrap"><span class="diff_sub">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+
+</span></td><td class="diff_next"><a href="#difflib_chg_to0__top">t</a></td><td class="diff_header" id="to0_42">42</td><td nowrap="nowrap"><span class="diff_add">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.setMaximum(true);
+</span></td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_43">43</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.setVisible(true);</td><td class="diff_next"></td><td class="diff_header" id="to0_43">43</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frame.setVisible(true);</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_44">44</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td><td class="diff_next"></td><td class="diff_header" id="to0_44">44</td><td nowrap="nowrap">&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_45">45</td><td nowrap="nowrap">}</td><td class="diff_next"></td><td class="diff_header" id="to0_45">45</td><td nowrap="nowrap">}</td></tr>
+
+            <tr><td class="diff_next"></td><td class="diff_header" id="from0_46">46</td><td nowrap="nowrap"></td><td class="diff_next"></td><td class="diff_header" id="to0_46">46</td><td nowrap="nowrap"></td></tr>
+        </tbody>
+    </table>
+
+-->
+
+<p>
+Now lets run this. for J2ME you will need to setup a J2ME project in Netbeans, please read the <a href="settingupJ2ME.shtml">J2ME Setup Guide</a> to see how to do this.
+</p>
+
+<p>
+Here is what it looks like:
+</p>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+   <tr>
+     <td>
+     Hello World Swing
+     </td>
+     <td>
+     Hello World SwingME
+     </td>
+   </tr>
+   <tr>
+     <td nowrap="nowrap" valign="top" align="left">
+
+<img src="helloworld/helloworld_swing.PNG">
+
+</td>
+<td nowrap="nowrap" valign="top" align="left">
+
+<a href="helloworld/helloworld_j2me.PNG"><img src="helloworld/helloworld_j2me.PNG" width="100" height="200"></a>
+
+
+</td>
+</tr>
+
+</table>
+
+</blockquote>
+
+<h3>SwingME app on Java SE</h3>
+
+<blockquote>
+
+<p>
+Now lets run in ME4SE so we can use the same SwingME code to run on Desktops.
+You can find the "midletrunner.jar" inside the lib dir of the SwingMETest project.
+</p>
+
+<pre>java -<span style=' color: #2B91AF;'>cp</span> lib/midletrunner.jar;dist/HelloWorld.jar org.me4se.MIDletRunner -width <span style=' color: Maroon;'>200</span> -height <span style=' color: Maroon;'>100</span> hello.world.HelloWorld</pre>
+
+
+
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+   <tr>
+     <td>
+     Hello World Java SE
+     </td>
+   </tr>
+   <tr>
+     <td nowrap="nowrap" valign="top" align="left">
+
+<img src="helloworld/helloworld_me4se.PNG">
+
+</td>
+</tr>
+
+</table>
+
+</blockquote>
+
+<h3>SwingME app on Android</h3>
+
+<blockquote>
+
+<p>
+Please read the <a href="settingupAndroid.shtml">Android Setup Guide</a> to see how to build a SwingME project with Android Eclipse IDE.
+</p>
+<p>
+After you have followed those steps you should get something like this:
+</p>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+   <tr>
+     <td>
+     Hello World Android
+     </td>
+   </tr>
+   <tr>
+<td nowrap="nowrap" valign="top" align="left">
+
+<a href="helloworld/helloworld_android.PNG"><img src="helloworld/helloworld_android.PNG" width="300" height="200"></a>
+
+
+</td>
+</tr>
+
+</table>
+
+</blockquote>
+
+<h3>Android Native Look And Feel in SwingME</h3>
+
+<blockquote>
+
+<p>
+And now lets try the native android Look and Feel, add this code to where you set your LookAndFeel
+</p>
+
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+   <tr>
+     <td>
+
+<pre>         <span style=' color: Blue;'>try</span> {
+             dp.setLookAndFeel( (LookAndFeel)Class.forName(<span style=' color: Maroon;'>"net.yura.android.plaf.AndroidLookAndFeel"</span>).newInstance() );
+         }
+         <span style=' color: Blue;'>catch</span> (Exception ex) {
+             dp.setLookAndFeel( <span style=' color: Blue;'>new</span> NimbusLookAndFeel() );
+         }</pre>
+
+     </td>
+   </tr>
+</table>
+
+<p>
+Here is what it looks like:
+</p>
+
+<table border="2" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+   <tr>
+     <td>
+     Hello World Android Native
+     </td>
+   </tr>
+   <tr>
+<td nowrap="nowrap" valign="top" align="left">
+
+<a href="helloworld/helloworld_android_native.PNG"><img src="helloworld/helloworld_android_native.PNG" width="300" height="200"></a>
+
+
+</td>
+</tr>
+
+</table>
+
+</blockquote>
+
+</body>
+</html>

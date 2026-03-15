@@ -1,0 +1,209 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="net.yura.mobile.test" >
+4
+5    <uses-sdk
+5-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:5:5-74
+6        android:minSdkVersion="16"
+6-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:5:15-41
+7        android:targetSdkVersion="16" />
+7-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:5:42-71
+8
+9    <instrumentation
+9-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:11:5-15:70
+10        android:name="android.test.InstrumentationTestRunner"
+10-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:11:22-75
+11        android:functionalTest="false"
+11-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:14:22-52
+12        android:handleProfiling="false"
+12-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:13:22-53
+13        android:label="Tests for net.yura.mobile.test"
+13-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:15:22-68
+14        android:targetPackage="net.yura.mobile.test" />
+14-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:12:22-66
+15
+16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+16-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:22:5-79
+16-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:22:22-76
+17    <uses-permission android:name="android.permission.INTERNET" />
+17-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:23:5-67
+17-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:23:22-64
+18    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Required by older versions of Google Play services to create IID tokens -->
+18-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:24:5-68
+18-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:24:22-65
+19    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+19-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:26:5-82
+19-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:26:22-79
+20
+21    <application
+21-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:7:5-9:19
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/de66cade21afc2c94a5efde307d3b93e/core-1.0.0/AndroidManifest.xml:22:18-86
+23        android:debuggable="true" >
+23-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:7:18-43
+24        <uses-library android:name="android.test.runner" />
+24-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:8:9-60
+24-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:8:23-57
+25
+26        <activity
+26-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:12:9-15:63
+27            android:name="net.yura.android.WebViewActivity"
+27-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:13:13-60
+28            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+28-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:14:13-122
+29            android:windowSoftInputMode="stateAlwaysHidden" />
+29-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:15:13-60
+30
+31        <service
+31-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:17:9-23:19
+32            android:name="net.yura.android.push.FCMIntentService"
+32-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:18:13-66
+33            android:exported="false" >
+33-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:19:13-37
+34            <intent-filter>
+34-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:20:13-22:29
+35                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+35-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:17-78
+35-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:25-75
+36            </intent-filter>
+37        </service>
+38        <!--
+39             FirebaseMessagingService performs security checks at runtime,
+40             but set to not exported to explicitly avoid allowing another app to call it.
+41        -->
+42        <service
+42-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:28:9-35:19
+43            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+43-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:29:13-82
+44            android:directBootAware="true"
+44-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:30:13-43
+45            android:exported="false" >
+45-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:31:13-37
+46            <intent-filter android:priority="-500" >
+46-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:20:13-22:29
+47                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+47-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:17-78
+47-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:25-75
+48            </intent-filter>
+49        </service>
+50        <service
+50-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:36:9-42:19
+51            android:name="com.google.firebase.components.ComponentDiscoveryService"
+51-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:37:13-84
+52            android:directBootAware="true"
+52-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:35:13-43
+53            android:exported="false" >
+53-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:38:13-37
+54            <meta-data
+54-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:39:13-41:85
+55                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+55-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:40:17-119
+56                android:value="com.google.firebase.components.ComponentRegistrar" />
+56-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:41:17-82
+57            <meta-data
+57-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:32:13-34:85
+58                android:name="com.google.firebase.components:com.google.firebase.iid.Registrar"
+58-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:33:17-96
+59                android:value="com.google.firebase.components.ComponentRegistrar" />
+59-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:34:17-82
+60            <meta-data
+60-->[com.google.firebase:firebase-datatransport:17.0.10] /home/tareq/.gradle/caches/transforms-2/files-2.1/fd55a8da2704ced8848f07741f017f88/firebase-datatransport-17.0.10/AndroidManifest.xml:28:13-30:85
+61                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+61-->[com.google.firebase:firebase-datatransport:17.0.10] /home/tareq/.gradle/caches/transforms-2/files-2.1/fd55a8da2704ced8848f07741f017f88/firebase-datatransport-17.0.10/AndroidManifest.xml:29:17-115
+62                android:value="com.google.firebase.components.ComponentRegistrar" />
+62-->[com.google.firebase:firebase-datatransport:17.0.10] /home/tareq/.gradle/caches/transforms-2/files-2.1/fd55a8da2704ced8848f07741f017f88/firebase-datatransport-17.0.10/AndroidManifest.xml:30:17-82
+63            <meta-data
+63-->[com.google.firebase:firebase-installations:16.3.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/a90b8639cca1c0836e0c94dc2d001b34/firebase-installations-16.3.5/AndroidManifest.xml:18:13-20:85
+64                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+64-->[com.google.firebase:firebase-installations:16.3.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/a90b8639cca1c0836e0c94dc2d001b34/firebase-installations-16.3.5/AndroidManifest.xml:19:17-127
+65                android:value="com.google.firebase.components.ComponentRegistrar" />
+65-->[com.google.firebase:firebase-installations:16.3.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/a90b8639cca1c0836e0c94dc2d001b34/firebase-installations-16.3.5/AndroidManifest.xml:20:17-82
+66            <!--
+67                This registrar is not defined in the dynamic-module-support sdk itself to allow non-firebase
+68                clients to use it as well, by defining this registrar in their own core/common library.
+69            -->
+70            <meta-data
+70-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:43:13-45:85
+71                android:name="com.google.firebase.components:com.google.firebase.dynamicloading.DynamicLoadingRegistrar"
+71-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:44:17-121
+72                android:value="com.google.firebase.components.ComponentRegistrar" />
+72-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:45:17-82
+73        </service>
+74
+75        <receiver
+75-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:37:9-44:20
+76            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+76-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:38:13-78
+77            android:exported="true"
+77-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:39:13-36
+78            android:permission="com.google.android.c2dm.permission.SEND" >
+78-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:40:13-73
+79            <intent-filter>
+79-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:41:13-43:29
+80                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+80-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:42:17-81
+80-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:42:25-78
+81            </intent-filter>
+82        </receiver>
+83
+84        <provider
+84-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:26:9-31:39
+85            android:name="com.google.firebase.provider.FirebaseInitProvider"
+85-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:27:13-77
+86            android:authorities="net.yura.mobile.test.firebaseinitprovider"
+86-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:28:13-72
+87            android:directBootAware="true"
+87-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:29:13-43
+88            android:exported="false"
+88-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:30:13-37
+89            android:initOrder="100" />
+89-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:31:13-36
+90
+91        <activity
+91-->[com.google.android.gms:play-services-base:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/b64aa4f17e23c4f3b9c5f8ff583bfd0d/play-services-base-17.0.0/AndroidManifest.xml:23:9-26:75
+92            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+92-->[com.google.android.gms:play-services-base:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/b64aa4f17e23c4f3b9c5f8ff583bfd0d/play-services-base-17.0.0/AndroidManifest.xml:24:13-79
+93            android:exported="false"
+93-->[com.google.android.gms:play-services-base:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/b64aa4f17e23c4f3b9c5f8ff583bfd0d/play-services-base-17.0.0/AndroidManifest.xml:25:13-37
+94            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+94-->[com.google.android.gms:play-services-base:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/b64aa4f17e23c4f3b9c5f8ff583bfd0d/play-services-base-17.0.0/AndroidManifest.xml:26:13-72
+95
+96        <meta-data
+96-->[com.google.android.gms:play-services-basement:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/09a73e8828332f639ca43c2c3d1e6559/play-services-basement-17.0.0/AndroidManifest.xml:23:9-25:69
+97            android:name="com.google.android.gms.version"
+97-->[com.google.android.gms:play-services-basement:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/09a73e8828332f639ca43c2c3d1e6559/play-services-basement-17.0.0/AndroidManifest.xml:24:13-58
+98            android:value="@integer/google_play_services_version" />
+98-->[com.google.android.gms:play-services-basement:17.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/09a73e8828332f639ca43c2c3d1e6559/play-services-basement-17.0.0/AndroidManifest.xml:25:13-66
+99
+100        <service
+100-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+101            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+101-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+102            android:exported="false" >
+102-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+103            <meta-data
+103-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+104                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+104-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+105                android:value="cct" />
+105-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+106        </service>
+107        <service
+107-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:26:9-30:19
+108            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+108-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:27:13-117
+109            android:exported="false"
+109-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:28:13-37
+110            android:permission="android.permission.BIND_JOB_SERVICE" >
+110-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:29:13-69
+111        </service>
+112
+113        <receiver
+113-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:32:9-34:40
+114            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+114-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:33:13-132
+115            android:exported="false" />
+115-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:34:13-37
+116    </application>
+117
+118</manifest>

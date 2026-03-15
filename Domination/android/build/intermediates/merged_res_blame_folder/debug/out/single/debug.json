@@ -1,0 +1,514 @@
+[
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank2_yellow.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank2_yellow.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_bar_on.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_bar_on.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_cards_button.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/cards_button.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ic_menu_chartsettings.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/ic_menu_chartsettings.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_color_yellow.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/color_yellow.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_play.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_play.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_undo.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/undo.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_color_blue.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/color_blue.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank1_red_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank1_red_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-ldpi_go_button_disabled.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-ldpi/go_button_disabled.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank6_black_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank6_black_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-ldpi_icon.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-ldpi/icon.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_icon.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/icon.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_achievements.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/achievements.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_card_disabled.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/card_disabled.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_go_button_disabled.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/go_button_disabled.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank3_green.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank3_green.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/layout_activity_about.xml.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/android/res/layout/activity_about.xml"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_back.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/back.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_type_ai_easy.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/type_ai_easy.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-ldpi_go_button_active.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-ldpi/go_button_active.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_go_button.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/go_button.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_achievements.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/achievements.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_opaque_dialog.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/opaque_dialog.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_cards_button.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/cards_button.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_card.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/card.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_color_yellow.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/color_yellow.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_download.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_download.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_cards_button_disabled.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/cards_button_disabled.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/xml_filepaths.xml.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/android/res/xml/filepaths.xml"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_cards_button_active.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/cards_button_active.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank3_green_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank3_green_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank2_yellow_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank2_yellow_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_icon.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/icon.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_ic_menu_exit.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/ic_menu_exit.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_card_disabled.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/card_disabled.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_donate.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/donate.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_type_ai_hard.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/type_ai_hard.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_color_magenta.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/color_magenta.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_type_ai_easy.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/type_ai_easy.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_ic_menu_preferences.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/ic_menu_preferences.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_ic_menu_preferences.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/ic_menu_preferences.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank6_black.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank6_black.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_cards_button_active.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/cards_button_active.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_card_active.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/card_active.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank5_purple_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank5_purple_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank4_blue.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank4_blue.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank1_red.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank1_red.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_type_human.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/type_human.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_cards.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/cards.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_red_dice.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/red_dice.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_donate.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/donate.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_type_human.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/type_human.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_ic_menu_chat.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/ic_menu_chat.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_cards_button_disabled.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/cards_button_disabled.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_discord.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/discord.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_color_green.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/color_green.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_cards_button_green.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/cards_button_green.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_logo_white.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/logo_white.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_mission_button_active.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/mission_button_active.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank6_black.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank6_black.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_cards.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/cards.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_logo.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/logo.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_card.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/card.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_back.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/back.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-ldpi_ms_strip.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-ldpi/ms_strip.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_ic_menu_chat.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/ic_menu_chat.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_thumb.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/thumb.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_color_blue.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/color_blue.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_color_green.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/color_green.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank4_blue_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank4_blue_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ic_menu_exit.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/ic_menu_exit.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_type_ai_hard.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/type_ai_hard.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_mission_button.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/mission_button.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank6_black_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank6_black_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_mission_button_disabled.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/mission_button_disabled.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xxhdpi_back.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xxhdpi/back.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_mission_button.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/mission_button.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_logo_white.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/logo_white.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_discord.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/discord.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank2_yellow_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank2_yellow_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank1_red_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank1_red_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ic_menu_chat.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/ic_menu_chat.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_save.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/save.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_icon.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/icon.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_icon_loading.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_icon_loading.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank1_red.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank1_red.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_menu.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/menu.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_strip.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_strip.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_undo.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/undo.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ic_menu_preferences.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/ic_menu_preferences.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_mission_button_active.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/mission_button_active.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_go_button_active.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/go_button_active.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_bar_off.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_bar_off.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_cards_button_green_active.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/cards_button_green_active.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank4_blue.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank4_blue.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xxhdpi_ic_menu_chat.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xxhdpi/ic_menu_chat.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_blue_dice.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/blue_dice.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_ic_notification_overlay.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_ic_notification_overlay.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_spinner.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/spinner.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_menu_button_pressed.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/menu_button_pressed.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank5_purple.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank5_purple.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_card_active.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/card_active.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_color_magenta.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/color_magenta.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_go_button.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/go_button.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_go_button_active.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/go_button_active.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_cards_button_green.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/cards_button_green.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_color_cyan.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/color_cyan.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_color_red.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-xhdpi/color_red.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank3_green.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank3_green.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank5_purple_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank5_purple_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_mission_button_disabled.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/mission_button_disabled.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_save.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/save.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_color_red.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/color_red.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_go_button_disabled.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/go_button_disabled.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank2_yellow.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank2_yellow.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_type_ai_average.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/type_ai_average.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank3_green_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank3_green_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_type_ai_average.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/type_ai_average.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-hdpi_ic_menu_chartsettings.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-hdpi/ic_menu_chartsettings.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_menu_button.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/menu_button.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_tank4_blue_pressed.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/tank4_blue_pressed.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_color_cyan.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/color_cyan.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_ms_tabbar.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mapstore_lobby/drawable-mdpi/ms_tabbar.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-ldpi_go_button.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-ldpi/go_button.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_cards_button_green_active.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/cards_button_green_active.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-mdpi_shadow.9.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-mdpi/shadow.9.png"
+    },
+    {
+        "merged": "/home/tareq/Desktop/New Folder 1/Domination/android/build/intermediates/res/merged/debug/drawable-xhdpi_tank5_purple.png.flat",
+        "source": "/home/tareq/Desktop/New Folder 1/Domination/sharedUI/img_mini_game_ui/drawable-xhdpi/tank5_purple.png"
+    }
+]

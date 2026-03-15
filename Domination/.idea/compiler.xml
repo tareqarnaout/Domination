@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="1.8" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Domination.ios" options="-proc:none -Xlint:-options" />
+      <module name="Domination.ios.main" options="-proc:none -Xlint:-options" />
+      <module name="Domination.ios.test" options="-proc:none -Xlint:-options" />
+      <module name="org.swingme.Domination.iOSME.main" options="-proc:none" />
+    </option>
+  </component>
+</project>

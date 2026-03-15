@@ -1,0 +1,2 @@
+net/yura/mobile/test/BuildConfig.java
+ net.yura.mobile.test.BuildConfig

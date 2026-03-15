@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- You may freely edit this file. See commented blocks below for -->
+<!-- some examples of how to customize the build. -->
+<!-- (If you delete it and reopen the project it will be recreated.) -->
+<project name="UtilME" default="demo" basedir=".">
+    <description>Builds, tests, and runs the project .</description>
+    <import file="nbproject/build-impl.xml"/>
+
+
+    <target name="demo-setup">
+        <property name="config.active" value=""/>
+        <property file="nbproject/project.properties"/>
+        <property file="nbproject/private/private.properties"/>
+        <xmlproperty file="pom.xml" prefix="pom"/>
+
+        <property name="deployment.jar" value="${dist.dir}/${dist.jar}"/>
+        <property name="sources.zip" value="${dist.dir}/${pom.project.artifactId}-${pom.project.version}-sources.zip"/>
+        <property name="javadoc.zip" value="${dist.dir}/${pom.project.artifactId}-${pom.project.version}-javadoc.zip"/>
+        <property name="staging.dir" value="${build.dir}/staging"/>
+    </target>
+
+    <target name="demo" description="demo compile" depends="demo-setup">
+            <delete dir="${build.dir}" includeemptydirs="true"/>
+            <delete dir="${dist.dir}" includeemptydirs="true"/>
+
+            <mkdir dir="${build.classes.dir}"/>
+            <mkdir dir="${dist.dir}"/>
+
+            <javac debug="on" srcdir="src:src_se" destdir="${build.classes.dir}" source="1.5" target="1.5" classpath="lib/xmlpull_1_1_3_1.jar"/>
+
+            <unzip src="lib/xmlpull_1_1_3_1.jar" dest="${build.classes.dir}"/>
+
+            <jar destfile="${deployment.jar}" basedir="${build.classes.dir}"/>
+    </target>
+
+    <available file="../SwingME" type="dir" property="SwingME"/>
+    <available file="../ToolsME" type="dir" property="ToolsME"/>
+    <available file="../Lobby" type="dir" property="Lobby"/>
+    <available file="../AgentLib" type="dir" property="AgentLib"/>
+
+    <target name="d1" if="SwingME">
+        <copy file="${deployment.jar}" todir="../SwingME/lib"/>
+    </target>
+    <target name="d2" if="ToolsME">
+        <copy file="${deployment.jar}" todir="../ToolsME/lib"/>
+    </target>
+    <target name="d3" if="Lobby">
+        <copy file="${deployment.jar}" todir="../Lobby/lib"/>
+    </target>
+    <target name="d4" if="AgentLib">
+        <copy file="${deployment.jar}" todir="../AgentLib/lib"/>
+    </target>
+
+    <target name="do-deploy" depends="d1,d2,d3,d4"/>
+
+    <target name="deploy" description="copy lib to some other places" depends="demo-setup,do-deploy"/>
+
+
+    <target name="do-preprocess" unless="no.preprocess">
+        <fail unless="preprocessed.dir">Must set preprocessed.dir</fail>
+        <property name="abilities" value=""/>
+        <property name="debug.level" value="debug"/>
+        <mkdir dir="${preprocessed.dir}"/>
+        <echo message="ignore me" file="${build.dir}/.timestamp"/>
+
+        <taskdef resource="net/sf/antcontrib/antlib.xml">
+            <classpath>
+                <pathelement path="${libs.ant-contrib.classpath}"/>
+            </classpath>
+        </taskdef>
+
+		<!-- if no environment debug level defined then take from the netbeans configuration -->
+		<if>
+			<contains string="${env.debug.level}" subString="env.debug.level"/>
+			<then>
+				<var name="mutable.debug.level" value="${debug.level}"/>
+			</then>
+			<else>
+				<var name="mutable.debug.level" value="${env.debug.level}"/>
+			</else>
+		</if>
+
+        <nb-prep destdir="${preprocessed.dir}" preprocessfor="${config.active.name},${abilities},DebugLevel=${mutable.debug.level}" encoding="${javac.encoding}">
+            <fileset dir="${buildsystem.baton}" defaultexcludes="${filter.use.standard}" excludes="${filter.excludes.evaluated}"/>
+        </nb-prep>
+        <copy todir="${preprocessed.dir}">
+            <fileset dir="${buildsystem.baton}" defaultexcludes="${filter.use.standard}" excludes="${filter.excludes.evaluated},${build.classes.excludes}"/>
+        </copy>
+        <nb-overrideproperty name="buildsystem.baton" value="${preprocessed.dir}"/>
+    </target>
+
+    <!--
+
+            There exist several targets which are by default empty and which can be
+            used for execution of your tasks. These targets are usually executed
+            before and after some main targets. They are:
+
+            pre-init:                 called before initialization of project properties
+            post-init:                called after initialization of project properties
+            pre-preprocess:           called before text preprocessing of sources
+            post-preprocess:          called after text preprocessing of sources
+            pre-compile:              called before source compilation
+            post-compile:             called after source compilation
+            pre-obfuscate:            called before obfuscation
+            post-obfuscate:           called after obfuscation
+            pre-preverify:            called before preverification
+            post-preverify:           called after preverification
+            pre-jar:                  called before jar building
+            post-jar:                 called after jar building
+            pre-build:                called before final distribution building
+            post-build:               called after final distribution building
+            pre-clean:                called before cleaning build products
+            post-clean:               called after cleaning build products
+
+            Example of pluging a my-special-task after the compilation could look like
+
+            <target name="post-compile">
+            <my-special-task>
+            <fileset dir="${build.classes.dir}"/>
+            </my-special-task>
+            </target>
+
+            For list of available properties check the imported
+            nbproject/build-impl.xml file.
+
+            Other way how to customize the build is by overriding existing main targets.
+            The target of interest are:
+
+            preprocess:               preprocessing
+            extract-libs:             extraction of libraries and resources
+            compile:                  compilation
+            create-jad:               construction of jad and jar manifest source
+            obfuscate:                obfuscation
+            preverify:                preverification
+            jar:                      jar archive building
+            run:                      execution
+            debug:                    execution in debug mode
+            build:                    building of the final distribution
+            javadoc:                  javadoc generation
+
+            Example of overriding the target for project execution could look like
+
+            <target name="run" depends="init,jar">
+            <my-special-exec jadfile="${dist.dir}/${dist.jad}"/>
+            </target>
+
+            Be careful about correct dependencies when overriding original target.
+            Again, for list of available properties which you can use check the target
+            you are overriding in nbproject/build-impl.xml file.
+
+            A special target for-all-configs can be used to run some specific targets for
+            all project configurations in a sequence. File nbproject/build-impl.xml
+            already contains some "for-all" targets:
+
+            jar-all
+            javadoc-all
+            clean-all
+
+            Example of definition of target iterating over all project configurations:
+
+            <target name="jar-all">
+            <property name="target.to.call" value="jar"/>
+            <antcall target="for-all-configs"/>
+            </target>
+
+            -->
+
+    <!-- Generate sources jar -->
+    <target name="sources-jar" depends="demo-setup">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${sources.zip}">
+            <fileset dir="src"/>
+            <fileset dir="src_se"/>
+        </jar>
+    </target>
+
+    <!-- Generate javadoc jar -->
+    <target name="javadoc-jar" depends="demo-setup">
+        <mkdir dir="${build.dir}/javadoc"/>
+        <javadoc destdir="${build.dir}/javadoc" use="yes">
+            <sourcepath>
+                <pathelement location="src"/>
+                <pathelement location="src_se"/>
+            </sourcepath>
+        </javadoc>
+        <jar destfile="${javadoc.zip}" basedir="${build.dir}/javadoc"/>
+    </target>
+
+    <!-- Sign and checksum artifacts -->
+    <target name="sign-and-checksums" depends="demo,sources-jar,javadoc-jar">
+
+        <!-- replace . with / in group id -->
+        <loadresource property="groupId.path">
+            <propertyresource name="pom.project.groupId"/>
+            <filterchain>
+                <tokenfilter>
+                    <replacestring from="." to="/"/>
+                </tokenfilter>
+            </filterchain>
+        </loadresource>
+        
+        <property name="bundle.dir" value="${staging.dir}/${groupId.path}/${pom.project.artifactId}/${pom.project.version}"/>
+        
+        <mkdir dir="${bundle.dir}"/>
+
+        <copy file="pom.xml" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}.pom"/>
+        <copy file="${deployment.jar}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}.jar"/>
+        <copy file="${sources.zip}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}-sources.jar"/>
+        <copy file="${javadoc.zip}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}-javadoc.jar"/>
+
+        <fileset id="artifacts.to.sign" dir="${bundle.dir}" includes="*.jar,*.pom"/>
+
+        <checksum algorithm="md5">
+            <fileset refid="artifacts.to.sign"/>
+        </checksum>
+        <checksum algorithm="sha1">
+            <fileset refid="artifacts.to.sign"/>
+        </checksum>
+
+        <apply executable="gpg" failonerror="true">
+            <arg value="-ab"/><!-- armor & detach-sign -->
+            <arg value="--passphrase"/>
+            <arg value="${maven.sign.password}"/>
+            <arg value="--pinentry-mode"/>
+            <arg value="loopback"/>
+            <srcfile/>
+            <fileset refid="artifacts.to.sign"/>
+        </apply>
+    </target>
+
+    <!-- Package into zip -->
+    <target name="zip-release" depends="sign-and-checksums">
+        <zip destfile="${dist.dir}/${pom.project.artifactId}-${pom.project.version}-release.zip">
+            <zipfileset dir="${staging.dir}"/>
+        </zip>
+    </target>
+
+</project>

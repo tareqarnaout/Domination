@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>yura.net Swing ME</title>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="SHORTCUT ICON" href="swing.ico"/>
+</head>
+<body>
+
+<h1>
+<img src="swingme_logo.png" alt="yura.net Swing ME"/>
+</h1>
+
+
+    
+<table border="0" cellspacing="10" cellpadding="10" style="table-layout: fixed; float:right; margin: 0 0 15px 15px;"">
+  <colgroup>
+    <col style="width: 150px;">
+    <col style="width: 150px;">
+    <col style="width: 150px;">
+  </colgroup>
+  <tr>
+    <td bgcolor="lightcyan" style="border: 1px solid black; text-align: center;">
+      <b>ThinG</b><br>
+      XUL UI Editor
+    </td>
+    <td bgcolor="lightcyan" style="border: 1px solid black; text-align: center;">
+      <b>Cunning Linguist</b><br>
+      Translation tool for XUL
+    </td>
+    <td bgcolor="lightcyan" style="border: 1px solid black; text-align: center;">
+      <b>Tools ME</b><br>
+      Code gen for Util ME
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="lightblue" style="border: 1px solid black; text-align: center;">
+        <b>quickstart</b>
+    </td>
+    <td bgcolor="lightblue" style="border: 1px solid black; text-align: center;">
+        <b>HelloWorld</b>
+    </td>
+    <td bgcolor="lightblue" style="border: 1px solid black; text-align: center;">
+        <b>Swing ME Test</b>
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="pink" colspan="3" style="border: 1px solid black; text-align: center;">
+        <b><a href="https://mvnrepository.com/artifact/org.swingme/swingme/1.8.0">Swing ME</a></b><br>
+      Java GUI widget toolkit
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="pink" colspan="3" style="border: 1px solid black; text-align: center;">
+        <b><a href="https://mvnrepository.com/artifact/net.yura/io-util/1.0">Util ME</a></b><br>
+      Serialization & Marshalling
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="lightgreen" style="border: 1px solid black; text-align: center;">
+        <b><a href="https://mvnrepository.com/artifact/org.swingme/swingme-binding-desktop/4.0.0">ME4SE</a></b><br>
+      Run Swing ME on J2SE
+    </td>
+    <td bgcolor="lightgreen" style="border: 1px solid black; text-align: center;">
+        <b><a href="https://mvnrepository.com/artifact/org.swingme/swingme-binding-ios/1.0.0">iOS ME</a></b><br>
+      Mapping iOS to Swing ME
+    </td>
+    <td bgcolor="lightgreen" style="border: 1px solid black; text-align: center;">
+        <b><a href="https://mvnrepository.com/artifact/org.swingme/swingme-binding-android/1.0.0">Android ME</a></b><br>
+      Mapping android to Swing ME
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="LightSeaGreen" style="border: 1px solid black; text-align: center;">
+      <b>Java SE</b><br>
+      Windows/macOS/Linux/etc
+    </td>
+    <td bgcolor="LightSeaGreen" style="border: 1px solid black; text-align: center;">
+      <b>Multi-OS-Engine</b><br>
+      iOS
+    </td>
+    <td bgcolor="LightSeaGreen" style="border: 1px solid black; text-align: center;">
+      <b>Android Runtime</b><br>
+      Android OS
+    </td>
+  </tr>
+</table>
+    
+<p>
+<!--<img src="architecture.png" alt="Swing ME architecture" style="float:right; margin: 0 0 15px 15px;"/>-->
+A cross platform GUI Framework similar to Java Swing, with Layouts, Borders, Renderers and lots of components including TextField, Buttons, Window, TabbedPane and many others. ALL visual and behavioural aspects can be fully customised of ANY component.
+</p>
+
+<h3>Docs</h3>
+
+<ul>
+<li><a href="helloworld.shtml">Getting Started, Hello World in SwingME</a></li>
+<li><a href="doc/index.html">JavaDoc for UtilME and SwingME</a></li>
+<li><a href="encode.shtml">Serialization and Marshalling in UtilME</a></li>
+<li><a href="thinlet/label.html">SwingME supports almost all thinlet XML Widgets</a></li>
+<li><a href="synth/synthFileFormat.html">SwingME supports most of Synth File Format</a></li>
+<li><a href="http://developer.android.com/guide/developing/tools/draw9patch.html">SwingME supports Android 9patch</a></li>
+<li><a href="https://sourceforge.net/p/swingme/code/HEAD/tree/SwingME/ChangeLog.txt">SwingME ChangeLog</a></li>
+</ul>
+
+<h3>Tools</h3>
+
+<ul>
+<li><a href="http://thing.sf.net/">ThinG</a> - GUI Editor for SwingME</li>
+<li><a href="http://cunninglinguist.sf.net/">Cunning Linguist</a> - Translation Tool</li>
+<li><a href="http://www.angelcode.com/products/bmfont/">Bitmap Font Generator</a> - Font Generator for SwingME</li>
+<li><a href="http://developer.android.com/guide/developing/tools/draw9patch.html">Android draw9patch</a></li>
+</ul>
+
+<h3>Demos</h3>
+
+<ul>
+<li><a href="demo/demo_mob.htm">Mobile Demo (small)</a></li>
+<li><a href="demo/demo_mob_large.htm">Mobile Demo (large)</a></li>
+<li><a href="demo/demo_window.htm">PC Mode Demo</a></li>
+</ul>
+
+
+<h2>
+Anonymous Subversion
+</h2>
+
+<p>
+Run the following commands in a directory that you have write access to (such as your home directory):<br/><br/>
+
+<code>svn co URL NAME</code><br/><br/>
+
+where URL and NAME is one of those listed bellow:
+</p>
+
+<table border="2" cellpadding="3" cellspacing="0">
+   <tr>
+     <td>
+     NAME
+     </td>
+     <td>
+     URL
+     </td>
+     <td>
+     info
+     </td>
+   </tr>
+    <tr>
+        <td>
+            quickstart
+        </td>
+        <td style="white-space:nowrap;">
+            <a href="https://sourceforge.net/p/swingme/code/HEAD/tree/quickstart">https://svn.code.sf.net/p/swingme/code/quickstart</a>
+        </td>
+        <td>
+            Simple starter project already configured to build for ios, desktop and android
+        </td>
+    </tr>
+   <tr>
+     <td>
+UtilME
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/UtilME">https://svn.code.sf.net/p/swingme/code/UtilME</a>
+     </td>
+     <td>
+Contains <a href="encode.shtml">UtilME Serialization and Marshalling</a> and other simple util classes.
+This project is not dependant on ANY libs, so can be compiled on any flavour of java.
+The project has a <a href="http://www.netbeans.org/">NetBeans</a> build file.
+     </td>
+   </tr>
+   <tr>
+     <td>
+SwingME
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/SwingME">https://svn.code.sf.net/p/swingme/code/SwingME</a>
+     </td>
+     <td>
+The SwingME UI Framework, also SocketClient and HTTPClient.
+The project has a <a href="http://www.netbeans.org/">NetBeans</a> build file
+     </td>
+   </tr>
+
+
+
+
+    <tr>
+        <td>
+            iOSME
+        </td>
+        <td style="white-space:nowrap;">
+            <a href="https://sourceforge.net/p/swingme/code/HEAD/tree/iOSME">https://svn.code.sf.net/p/swingme/code/iOSME</a>
+        </td>
+        <td>
+            Allows SwingME apps to be build for iOS with <a href="https://multi-os-engine.org/">Multi-OS-Engine</a>.
+        </td>
+    </tr>
+
+   <tr>
+     <td>
+AndroidME
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/AndroidME">https://svn.code.sf.net/p/swingme/code/AndroidME</a>
+     </td>
+     <td>
+Allows SwingME apps to be build for Android. <a href="settingupAndroid.shtml">Android Setup Guide</a>
+     </td>
+   </tr>
+
+
+   <tr>
+     <td>
+me4se
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/me4se">https://svn.code.sf.net/p/swingme/code/me4se</a>
+     </td>
+     <td>
+A highly optimised fork of me4se for running SwingME apps with Desktop Java on PCs and Macs.
+The project has a ant build file.
+     </td>
+   </tr>
+   <tr>
+     <td>
+BlackBerryME
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/BlackBerryME">https://svn.code.sf.net/p/swingme/code/BlackBerryME</a>
+     </td>
+     <td>
+Allows SwingME apps to be build for BlackBerry.
+     </td>
+   </tr>
+   
+   
+   
+   <tr>
+     <td>
+SwingMETest
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/SwingMETest">https://svn.code.sf.net/p/swingme/code/SwingMETest</a>
+     </td>
+     <td>
+A Example SwingME app with lots of tests for the SwingME component System, the Graphics and all other aspects related to SwingME apps
+The project has a <a href="http://www.netbeans.org/">NetBeans</a> build file 
+     </td>
+   </tr>
+   <tr>
+     <td>
+ToolsME
+     </td>
+     <td style="white-space:nowrap;">
+<a href="https://sourceforge.net/p/swingme/code/HEAD/tree/ToolsME">https://svn.code.sf.net/p/swingme/code/ToolsME</a>
+     </td>
+     <td>
+Code Generators used for generating code for the <a href="encode.shtml">UtilME Serialization and Marshalling</a>.
+also the <a href="XULTranslationTool.png">XUL Translation Tool</a> for translating your SwingME apps. Also has the classes needed for embedding SwingME components inside Swing Apps, as used in the <a href="XULTranslationTool.png">XUL Translation Tool</a>. 
+The project has a <a href="http://www.netbeans.org/">NetBeans</a> build file 
+     </td>
+   </tr>
+</table>
+
+
+<p>
+<a href="http://sourceforge.net/p/swingme/code/">Browse Full Subversion Repository</a>
+</p>
+
+
+<p>
+<br/><br/><br/>
+</p>
+
+<p>
+<a href="https://sourceforge.net/p/swingme/mailman/">Swing ME code change mailing list</a>
+</p>
+
+<p>
+<a href="http://skillsmatter.com/podcast/home/yuradot-net-swing-me">Swing ME talk at skillsmatter</a>
+</p>
+
+<p>
+<a href="http://sf.net/projects/swingme/">Swing ME Project Page on SourceForge</a>
+</p>
+
+<p>
+Copyright &copy; 2008-2025 <a href="http://yura.net/">yura.net</a>
+</p>
+
+<p>
+<a href="http://sourceforge.net/donate/index.php?group_id=231917"><img src="http://images.sourceforge.net/images/project-support.jpg" alt="Support This Project" width="88" height="32" /></a>
+<a href="http://sourceforge.net"><img src="http://sourceforge.net/sflogo.php?group_id=231917&amp;type=2" alt="SourceForge.net Logo" /></a>
+<a href="http://www.gnu.org/licenses/lgpl.html"><img src="http://www.gnu.org/graphics/lgplv3-88x31.png" alt="LGPLv3" /></a>
+<a href="http://validator.w3.org/check?uri=referer"><img src="http://www.w3.org/Icons/valid-xhtml10-blue" alt="Valid XHTML 1.0 Strict" height="31" width="88" /></a>
+</p>
+
+<p>
+This website was last updated 24-Nov-2025
+</p>
+
+</body>
+</html>

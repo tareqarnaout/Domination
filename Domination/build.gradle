@@ -1,0 +1,52 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:4.1.0'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        jcenter()
+    }
+
+    configurations.all {
+        resolutionStrategy {
+            force 'org.jetbrains:annotations:13.0'
+        }
+    }
+}
+
+apply plugin: 'java-library'
+
+compileJava {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    // Using ISO-8859-1 to force the compiler to ignore encoding errors
+    options.encoding = "ISO-8859-1"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src', 'sharedUI/src_mapstore_lobby', 'sharedUI/src_mini_game_ui']
+        }
+        resources {
+            srcDirs = ['src', 'sharedUI/res_mapstore_lobby', 'sharedUI/res_mini_game_ui']
+        }
+    }
+}
+
+dependencies {
+    implementation 'org.apache.httpcomponents:httpcore:4.1.2'
+    implementation 'org.apache.httpcomponents:httpmime:4.1.2'
+    api fileTree(dir: 'sharedUI/lib', include: ['LobbyCore.jar', 'MiniLobbyClient.jar'])
+    api project(":SwingME")
+    compileOnly fileTree(dir: 'swingUI/lib', include: ['Grasshopper.jar','midletrunner.jar'])
+    implementation 'org.jetbrains:annotations:13.0'
+}

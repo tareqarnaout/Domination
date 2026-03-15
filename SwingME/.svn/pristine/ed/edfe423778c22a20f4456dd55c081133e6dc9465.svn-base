@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE synth SYSTEM "SynthME.dtd">
+<synth>
+
+    <style id="global">
+      <state>
+        <font name="PROPORTIONAL" size="MEDIUM"/>
+        <font path="/font/calibri.fnt">
+            <fontImage path="/font/calibri.png" color="#000000"/>
+        </font>
+<!-- can not use old font format in synth files
+        <font path="/basicfont/font2-med.font"/>
+-->
+      </state>
+    </style>
+    <bind style="global" key=".*"/>
+
+    <style id="tooltip">
+      <state>
+        <color type="BACKGROUND" value="#FFFFFF"/>
+      </state>
+    </style>
+    <bind style="tooltip" key="ToolTip"/>
+
+    <style id="window">
+      <insets top="0" left="0" bottom="0" right="0"/>
+      <state>
+        <imagePainter path="/synthdemo/mainWindow.png" sourceInsets="44 0 44 0" paintCenter="true"/>
+	<color type="FOREGROUND" value="#52425c"/>
+      </state>
+    </style>
+    <bind style="window" key="Frame"/>
+
+    <style id="dialog">
+      <insets top="30" left="30" bottom="30" right="30"/>
+      <state>
+        <imagePainter path="/synthdemo/dialog.png" sourceInsets="30 30 30 30" paintCenter="true"/>
+	<color type="FOREGROUND" value="#FFFFFF"/>
+      </state>
+    </style>
+    <bind style="dialog" key="Dialog"/>
+
+    <style id="softkeys">
+      <insets top="5" left="5" bottom="5" right="5"/>
+      <imageIcon id="button_normal" path="/synthdemo/mainWindow.png" x="0" y="0" width="84" height="44"/>
+      <imageIcon id="bottom_right" path="/synthdemo/mainWindow.png" x="0" y="75" width="84" height="44"/>
+      <imageIcon id="bottom_left" path="/synthdemo/mainWindow.png" x="0" y="75" width="84" height="44"/>
+      <state>
+        <property key="button" value="button_normal"/>
+        <property key="bottomRight" value="bottom_right"/>
+        <property key="bottomLeft" value="bottom_left"/>
+      </state>
+    </style>
+    <bind style="softkeys" key="SoftkeyRenderer"/>
+
+    <style id="section">
+      <insets top="5" left="5" bottom="5" right="5"/>
+      <state>
+        <imagePainter path="/synthdemo/section.png" sourceInsets="12 12 12 12" paintCenter="false"/>
+        <color type="BORDERFILL" value="#ffffff"/>
+      </state>
+    </style>
+    <bind style="section" key="Section"/>
+
+
+
+
+
+
+
+    <style id="backingStyle">
+	<state>
+	    <font name="Dialog" size="14"/>
+	    <color value="#D8D987" type="BACKGROUND"/>
+	    <color value="#FF0000" type="FOREGROUND"/>
+	</state>
+    </style>
+    <bind style="backingStyle" key="Menu"/>
+
+    <style id="scrollpane">
+<!--
+      <imageIcon id="thumb_top" path="/synthdemo/thumb.png" x="0" y="0" width="14" height="14"/>
+      <imageIcon id="thumb_fill" path="/synthdemo/thumb.png" x="0" y="14" width="14" height="14"/>
+      <imageIcon id="thump_bottom" path="/synthdemo/thumb.png" x="0" y="28" width="14" height="14"/>
+
+      <imageIcon id="track_top" path="/synthdemo/track.png" x="0" y="0" width="14" height="22"/>
+      <imageIcon id="track_fill" path="/synthdemo/track.png" x="0" y="22" width="14" height="12"/>
+      <imageIcon id="track_bottom" path="/synthdemo/track.png" x="0" y="34" width="14" height="22"/>
+-->
+      <state>
+
+	<color id="track_fill" value="#FFFFFF"/>
+	<color id="thumb_fill" value="#000000"/>
+<!--
+        <property key="thumbTop" value="thumb_top"/>
+        <property key="thumpBottom" value="thump_bottom"/>
+        <property key="thumbFill" value="thumb_fill"/>
+        <property key="trackTop" value="track_top"/>
+        <property key="trackBottom" value="track_bottom"/>
+        <property key="trackFill" value="track_fill"/>
+-->
+      </state>
+    </style>
+    <bind style="scrollpane" key="ScrollPane"/>
+
+
+
+
+
+    <!-- ================================= -->
+    <!-- SCROLLBAR THUMB -->
+    <!-- ================================= -->
+    <style id="scrollBarThumbStyle">
+        <insets top="7" left="10" bottom="7" right="10"/>
+        <state>
+            <imagePainter method="scrollBarThumbBackground" path="/synthdemo/thumb.png" direction="vertical" sourceInsets="7 10 7 10" />
+        </state>
+    </style>
+    <bind style="scrollBarThumbStyle" type="REGION" key="ScrollBarThumb" />
+    
+    <!-- ================================= -->
+    <!-- SCROLLBAR TRACK -->
+    <!-- ================================= -->
+    <style id="scrollbarTrackStyle">
+        <insets top="7" left="22" bottom="7" right="22"/>
+        <state>
+            <imagePainter method="scrollBarTrackBackground" path="/synthdemo/track.png" direction="vertical" sourceInsets="7 22 7 22" />
+        </state>
+    </style>
+    <bind style="scrollbarTrackStyle" type="REGION" key="ScrollBarTrack" />
+
+
+
+
+
+    <style id="textfield">
+	<insets top="4" left="6" bottom="4" right="6"/>
+	<state>
+	    <font name="Verdana" size="14"/>
+	    <color value="#D2DFF2" type="BACKGROUND"/>       
+	    <color value="#000000" type="FOREGROUND"/>
+	<imagePainter path="/synthdemo/textfield.png" sourceInsets="4 6 4 6" paintCenter="false"/>
+	</state>
+    </style>
+    <bind style="textfield" key="TextField"/>
+
+
+    <style id="button">
+	<insets top="5" left="10" bottom="5" right="10"/>
+	<opaque value="false"/>
+	<state>
+	<property key="Button.textShiftOffset" type="integer" value="1"/>
+	    <imagePainter method="buttonBackground" path="/synthdemo/button.png" sourceInsets="12 15 12 15" />
+	    <color type="BORDERFILL" value="#296ED3"/>
+	    <font name="Dialog" size="16"/>
+	    <color type="FOREGROUND" value="#FFFFFF"/>
+	</state>
+	<state value="FOCUSED">
+	    <imagePainter path="/synthdemo/button_over.png" sourceInsets="12 15 12 15" />
+	    <color type="BORDERFILL" value="#F37529"/>
+	</state>
+    <state value="SELECTED"> <!-- <state value="PRESSED"> not supported yet -->
+	    <imagePainter path="/synthdemo/button_press.png" sourceInsets="12 15 12 15" />
+	    <color type="BORDERFILL" value="#296ED3"/>
+	</state>
+    </style>
+    <bind style="button" key="Button"/>
+
+
+    <style id="checkbox">
+	<imageIcon id="check_off" path="/synthdemo/checkbox_off.png"/>
+	<imageIcon id="check_on" path="/synthdemo/checkbox_on.png"/>
+	<state>
+	    <property key="icon" value="check_off"/>
+	</state>
+	<state value="SELECTED">
+	    <property key="icon" value="check_on"/>
+	</state>
+    </style>
+    <bind style="checkbox" key="CheckBox"/>
+
+</synth>

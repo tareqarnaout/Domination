@@ -1,0 +1,5 @@
+
+include ':SwingME'
+project(':SwingME').projectDir = new File(rootDir.getParentFile(), 'SwingME')
+
+enableFeaturePreview('STABLE_PUBLISHING')

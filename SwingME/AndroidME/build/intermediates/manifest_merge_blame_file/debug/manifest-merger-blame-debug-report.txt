@@ -1,0 +1,41 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    xmlns:tools="http://schemas.android.com/tools"
+4    package="net.yura.mobile" >
+5
+6    <uses-sdk
+6-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:5-7:1561
+7        android:minSdkVersion="16"
+7-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:5-7:1561
+8        android:targetSdkVersion="35"
+8-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:15-44
+9        tools:overrideLibrary="android.support.fragment,android.arch.lifecycle,com.google.android.gms.games,com.google.android.gms.auth.api.phone,com.google.android.gms.tasks,com.google.android.gms.auth.api,com.google.android.gms.base,android.support.coreutils,android.support.coreui,android.support.mediacompat,android.support.v4,com.google.android.gms.common,com.google.android.gms.auth,android.support.compat,com.google.android.gms.drive,com.google.android.play.corecommon,com.google.android.play.appupdate,com.google.firebase,com.google.firebase.messaging,com.google.firebase.iid,com.google.firebase.iid.internal,com.google.firebase.analytics.connector,com.google.android.gms.stats,androidx.core,androidx.fragment,androidx.legacy.coreui,androidx.legacy.coreutils,androidx.loader,androidx.viewpager,androidx.coordinatorlayout,androidx.drawerlayout,androidx.slidingpanelayout,androidx.customview,androidx.swiperefreshlayout,androidx.asynclayoutinflater,androidx.versionedparcelable,androidx.lifecycle,androidx.lifecycle.viewmodel,androidx.lifecycle.livedata,androidx.lifecycle.livedata.core,androidx.arch.core,androidx.documentfile,androidx.localbroadcastmanager,androidx.print,androidx.interpolator,androidx.cursoradapter,com.google.android.gms.cloudmessaging,com.google.firebase.datatransport,com.google.firebase.installations,com.google.firebase.installations.interop,com.google.android.datatransport.backend.cct,com.google.firebase.components,com.google.firebase.encoders.json,com.google.android.datatransport.runtime,com.google.android.datatransport" />
+9-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:7:9-1558
+10
+11    <application>
+11-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:9:5-18:19
+12        <activity
+12-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:9-227
+13            android:name="net.yura.android.WebViewActivity"
+13-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:19-66
+14            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+14-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:67-176
+15            android:windowSoftInputMode="stateAlwaysHidden" />
+15-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:177-224
+16
+17        <service
+17-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:12:9-17:19
+18            android:name="net.yura.android.push.FCMIntentService"
+18-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:12:18-71
+19            android:exported="false" >
+19-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:13:13-37
+20            <intent-filter>
+20-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:14:13-16:29
+21                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+21-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:15:17-78
+21-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:15:25-75
+22            </intent-filter>
+23        </service>
+24    </application>
+25
+26</manifest>

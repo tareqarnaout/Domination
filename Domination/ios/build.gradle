@@ -1,0 +1,86 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
+        mavenLocal()
+    }
+    dependencies {
+        classpath group: 'org.multi-os-engine', name: 'moe-gradle', version: '1.10.2'
+    }
+}
+
+apply plugin: 'moe'
+
+sourceCompatibility = "1.8"
+targetCompatibility = "1.8"
+
+afterEvaluate {
+    tasks.matching { it.name == 'compileJava' || it.name == 'compileTestJava' }.configureEach {
+        sourceCompatibility = "1.8"
+        targetCompatibility = "1.8"
+        // ISO-8859-1 + No Annotation Processing
+        options.encoding = "ISO-8859-1"
+        options.compilerArgs << "-proc:none"
+        options.compilerArgs << "-Xlint:-options"
+    }
+}
+
+test { exclude '**' }
+
+moe {
+    xcode {
+        project 'xcode/Domination.xcodeproj'
+        mainTarget = 'Domination'
+        testTarget = 'Domination-Test'
+        workspace 'xcode/Domination.xcworkspace'
+        mainScheme 'Domination'
+        testScheme 'Domination-Test'
+    }
+    natjgen { config='pods.nbc' }
+}
+
+moeMainReleaseProGuard { appendCfgFile "../../iOSME/proguard.append.cfg" }
+moeMainDebugProGuard { appendCfgFile "../../iOSME/proguard.append.cfg" }
+
+project.afterEvaluate {
+    moeMainDebugIphoneosXcodeBuild.mustRunAfter noOp
+    moeMainDebugIphonesimulatorXcodeBuild.mustRunAfter noOp
+}
+
+task noOp { doLast { println "NoOp" } }
+
+dependencies {
+    implementation project(':')
+    implementation project(":iOSME")
+    implementation fileTree(dir: 'lib', include: '*.jar')
+    implementation 'org.jetbrains:annotations:13.0'
+}
+
+// ... keep your copyAssets tasks as they are ...
+
+/*******************/
+/** Asset Tasks   **/
+/*******************/
+
+task copyAssets(type: Copy) {
+    from '../sharedUI/img_mini_game_ui/drawable-mdpi'
+    from '../sharedUI/img_mapstore_lobby/drawable-mdpi'
+    into 'xcode/Graphics'
+}
+project.processResources.dependsOn(copyAssets)
+
+task copyAssets2x(type: Copy) {
+    from '../sharedUI/img_mini_game_ui/drawable-xhdpi'
+    from '../sharedUI/img_mapstore_lobby/drawable-xhdpi'
+    into 'xcode/Graphics'
+    rename { filename -> filename.replace '.png', '@2x.png' }
+}
+project.processResources.dependsOn(copyAssets2x)
+
+task copyAssets3x(type: Copy) {
+    from '../sharedUI/img_mini_game_ui/drawable-xxhdpi'
+    from '../sharedUI/img_mapstore_lobby/drawable-xxhdpi'
+    into 'xcode/Graphics'
+    rename { filename -> filename.replace '.png', '@3x.png' }
+}
+project.processResources.dependsOn(copyAssets3x)

@@ -1,0 +1,10 @@
+# keep MIDlets as they are the apps entry points and are loaded with reflection
+-keep public class * extends javax.microedition.midlet.MIDlet
+
+# keep UI framework as it is components are loaded with reflection when loading thinlet xml files
+-keep public class net.yura.** { *; }
+
+# no idea why this is needed, but SOMETIMES on SOME computers the app does not build without this
+-keep public class org.xmlpull.v1.XmlPullParser { *; }
+-keep public class org.xmlpull.v1.XmlSerializer { *; }
+-keep public class org.xmlpull.v1.XmlPullParserException { *; }

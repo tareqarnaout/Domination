@@ -1,0 +1,47 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:2:1-20:12
+INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:2:1-20:12
+INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:2:1-20:12
+	package
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:4:5-30
+		INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml
+		INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml
+	xmlns:tools
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:3:5-51
+	xmlns:android
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:2:11-69
+uses-sdk
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:5-7:1561
+INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:5-7:1561
+INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:5-7:1561
+	tools:overrideLibrary
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:7:9-1558
+	android:targetSdkVersion
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:15-44
+	android:minSdkVersion
+		INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:6:5-7:1561
+		INJECTED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml
+application
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:9:5-18:19
+activity#net.yura.android.WebViewActivity
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:9-227
+	android:windowSoftInputMode
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:177-224
+	android:configChanges
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:67-176
+	android:name
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:10:19-66
+service#net.yura.android.push.FCMIntentService
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:12:9-17:19
+	android:exported
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:13:13-37
+	android:name
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:12:18-71
+intent-filter#action:name:com.google.firebase.MESSAGING_EVENT
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:14:13-16:29
+action#com.google.firebase.MESSAGING_EVENT
+ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:15:17-78
+	android:name
+		ADDED from /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/AndroidManifest.xml:15:25-75

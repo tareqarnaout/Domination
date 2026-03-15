@@ -1,0 +1,440 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="net.yura.domination"
+4    android:installLocation="auto"
+5    android:versionCode="101"
+6    android:versionName="101" > <!-- android:targetSdkVersion 11 to hide the legacy menu button on tablets -->
+7    <!-- android:targetSdkVersion 14 to hide the legacy menu button on phones -->
+8    <!-- this also has a side effect of hiding the legacy resize button -->
+9    <uses-sdk
+9-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:11:5-47
+10        android:minSdkVersion="16"
+10-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:11:5-47
+11        android:targetSdkVersion="35" />
+11-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:11:15-44
+12
+13    <!-- GCM connects to Google Services. -->
+14    <uses-permission android:name="android.permission.INTERNET" />
+14-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:14:5-67
+14-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:14:22-64
+15    <!-- GCM requires a Google account. -->
+16    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+16-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:16:5-71
+16-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:16:22-68
+17
+18    <!-- online it says i should add this if i want it to vibrate with notifications, but in my own test i did not need it, strange -->
+19    <uses-permission android:name="android.permission.VIBRATE" />
+19-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:19:5-66
+19-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:19:22-63
+20
+21    <!-- this is for AdMob -->
+22    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+22-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:22:5-78
+22-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:22:22-76
+23
+24    <!--
+25         to be able to read maps from sd card.
+26    	 Note: Starting in API level 33, this permission has no effect.
+27    	 more info: https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE
+28    -->
+29    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+29-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:27:5-80
+29-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:27:22-77
+30    <!-- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> -->
+31
+32
+33    <!-- these will be used for ADM -->
+34    <permission android:name="net.yura.domination.permission.C2D_MESSAGE" />
+34-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:32:5-76
+34-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:32:17-74
+35    <!-- App receives GCM messages. -->
+36    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+36-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:34:5-82
+36-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:34:22-79
+37    <uses-permission android:name="net.yura.domination.permission.C2D_MESSAGE" />
+37-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:35:5-81
+37-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:35:22-79
+38    <!-- Keeps the processor from sleeping when a message is received. -->
+39    <uses-permission android:name="android.permission.WAKE_LOCK" />
+39-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:37:5-68
+39-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:37:22-65
+40    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+40-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:38:5-76
+40-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:38:22-74
+41
+42    <!-- this means i dont need different assets for different resolutions -->
+43    <!-- supports-screens android:anyDensity="false"/ -->
+44    <!-- THIS DOES NOT WORK IF hardwareAccelerated=true!!!! -->
+45    <application
+45-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:44:5-113:19
+46        android:name="net.yura.android.AndroidMeApp"
+46-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:44:18-62
+47        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+47-->[androidx.core:core:1.3.2] /home/tareq/.gradle/caches/transforms-2/files-2.1/f4b8bc10b6f5d4a12e06baaad3e39b5a/core-1.3.2/AndroidManifest.xml:24:18-86
+48        android:backupAgent="net.yura.domination.android.TheBackupAgent"
+48-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:50:12-76
+49        android:debuggable="true"
+50        android:hardwareAccelerated="true"
+50-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:48:12-46
+51        android:icon="@drawable/icon"
+51-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:45:12-41
+52        android:isGame="true"
+52-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:49:12-33
+53        android:label="@string/app_name"
+53-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:46:12-44
+54        android:preserveLegacyExternalStorage="true"
+54-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:53:12-56
+55        android:requestLegacyExternalStorage="true"
+55-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:52:12-55
+56        android:theme="@style/AndroidME.Light.DarkDialog"
+56-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:47:12-61
+57        android:usesCleartextTraffic="true" >
+57-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:51:12-47
+58        <meta-data
+58-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:56:2-97
+59            android:name="com.google.android.gms.games.APP_ID"
+59-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:56:13-63
+60            android:value="@string/app_id" />
+60-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:56:64-94
+61        <meta-data
+61-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:57:2-131
+62            android:name="com.google.android.backup.api_key"
+62-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:57:13-61
+63            android:value="AEdPqrEAAAAIxe-Rf-f53FlB4U2LIu_xF0lTNJfcWOALXBn1VA" />
+63-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:57:62-128
+64
+65        <!-- these will be used for Amazon Device Messaging (ADM) -->
+66        <receiver
+66-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:61:2-69:13
+67            android:name="net.yura.domination.android.push.ADMBroadcastReceiver"
+67-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:61:12-80
+68            android:exported="false"
+68-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:63:13-37
+69            android:permission="com.google.android.c2dm.permission.SEND" >
+69-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:62:13-73
+70            <intent-filter>
+70-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:64:6-68:22
+71                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+71-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:65:3-67
+71-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:65:11-64
+72                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+72-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:66:3-72
+72-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:66:11-69
+73
+74                <category android:name="net.yura.domination" />
+74-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:67:3-50
+74-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:67:13-47
+75            </intent-filter>
+76        </receiver>
+77
+78        <service
+78-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:70:2-71:39
+79            android:name="net.yura.domination.android.push.ADMLegacyIntentService"
+79-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:70:11-81
+80            android:exported="false" />
+80-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:71:13-37
+81        <service
+81-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:72:2-74:71
+82            android:name="net.yura.domination.android.push.ADMIntentService"
+82-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:72:11-75
+83            android:exported="false"
+83-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:73:13-37
+84            android:permission="android.permission.BIND_JOB_SERVICE" />
+84-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:74:13-69
+85
+86        <activity
+86-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:77:2-87:20
+87            android:name="net.yura.domination.android.GameActivity"
+87-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:77:12-67
+88            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+88-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:81:4-113
+89            android:exported="true"
+89-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:82:4-27
+90            android:label="@string/app_name"
+90-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:79:4-36
+91            android:launchMode="singleTask"
+91-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:78:4-35
+92            android:windowSoftInputMode="adjustResize|stateHidden" >
+92-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:80:4-58
+93            <intent-filter>
+93-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:83:13-86:29
+94                <action android:name="android.intent.action.MAIN" />
+94-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:84:17-69
+94-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:84:25-66
+95
+96                <category android:name="android.intent.category.LAUNCHER" />
+96-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:85:17-77
+96-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:85:27-74
+97            </intent-filter>
+98        </activity>
+99        <activity
+99-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:89:9-128
+100            android:name="net.yura.domination.android.push.PushActivity"
+100-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:89:19-79
+101            android:theme="@android:style/Theme.NoDisplay" />
+101-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:89:80-126
+102        <activity
+102-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:90:9-265
+103            android:name="net.yura.domination.android.StatsActivity"
+103-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:90:19-75
+104            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+104-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:90:76-185
+105            android:theme="@style/Theme"
+105-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:90:234-262
+106            android:windowSoftInputMode="stateAlwaysHidden" />
+106-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:90:186-233
+107        <activity
+107-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:91:9-275
+108            android:name="net.yura.domination.android.GamePreferenceActivity"
+108-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:91:19-84
+109            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+109-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:91:85-194
+110            android:theme="@style/Dialog"
+110-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:91:243-272
+111            android:windowSoftInputMode="stateAlwaysHidden" />
+111-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:91:195-242
+112        <activity
+112-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:92:9-265
+113            android:name="net.yura.domination.android.AboutActivity"
+113-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:92:19-75
+114            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+114-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:92:76-185
+115            android:theme="@style/Theme"
+115-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:92:234-262
+116            android:windowSoftInputMode="stateAlwaysHidden" />
+116-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:92:186-233
+117        <activity
+117-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:93:9-171
+118            android:name="com.google.ads.AdActivity"
+118-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:93:19-59
+119            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+119-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:93:60-169
+120        <activity
+120-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:94:9-272
+121            android:name="net.yura.domination.android.ColorPickerActivity"
+121-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:94:19-81
+122            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+122-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:94:82-191
+123            android:theme="@style/Dialog"
+123-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:94:240-269
+124            android:windowSoftInputMode="stateAlwaysHidden" />
+124-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:94:192-239
+125
+126        <provider
+126-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:97:9-105:20
+127            android:name="androidx.core.content.FileProvider"
+127-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:98:13-62
+128            android:authorities="net.yura.domination.fileprovider"
+128-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:99:13-67
+129            android:exported="false"
+129-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:101:13-37
+130            android:grantUriPermissions="true" >
+130-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:100:13-47
+131            <meta-data
+131-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:102:13-104:53
+132                android:name="android.support.FILE_PROVIDER_PATHS"
+132-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:103:17-67
+133                android:resource="@xml/filepaths" />
+133-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:104:17-50
+134        </provider>
+135
+136        <!-- on older versions of android this crashes and pulls the whole app down with it -->
+137        <provider
+137-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:108:9-111:11
+138            android:name="com.google.firebase.provider.FirebaseInitProvider"
+138-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:109:13-79
+139            android:authorities="net.yura.domination.firebaseinitprovider"
+139-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:28:13-72
+140            android:directBootAware="true"
+140-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:29:13-43
+141            android:enabled="@bool/enable_firebase"
+141-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:110:13-52
+142            android:exported="false"
+142-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:30:13-37
+143            android:initOrder="100" />
+143-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:31:13-36
+144
+145        <activity
+145-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:12:9-15:63
+146            android:name="net.yura.android.WebViewActivity"
+146-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:13:13-60
+147            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize"
+147-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:14:13-122
+148            android:windowSoftInputMode="stateAlwaysHidden" />
+148-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:15:13-60
+149
+150        <service
+150-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:17:9-23:19
+151            android:name="net.yura.android.push.FCMIntentService"
+151-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:18:13-66
+152            android:exported="false" >
+152-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:19:13-37
+153            <intent-filter>
+153-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:20:13-22:29
+154                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+154-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:17-78
+154-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:25-75
+155            </intent-filter>
+156        </service>
+157        <!--
+158             FirebaseMessagingService performs security checks at runtime,
+159             but set to not exported to explicitly avoid allowing another app to call it.
+160        -->
+161        <service
+161-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:28:9-35:19
+162            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+162-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:29:13-82
+163            android:directBootAware="true"
+163-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:30:13-43
+164            android:exported="false" >
+164-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:31:13-37
+165            <intent-filter android:priority="-500" >
+165-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:20:13-22:29
+166                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+166-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:17-78
+166-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:21:25-75
+167            </intent-filter>
+168        </service>
+169        <service
+169-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:36:9-42:19
+170            android:name="com.google.firebase.components.ComponentDiscoveryService"
+170-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:37:13-84
+171            android:directBootAware="true"
+171-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:35:13-43
+172            android:exported="false" >
+172-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:38:13-37
+173            <meta-data
+173-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:39:13-41:85
+174                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+174-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:40:17-119
+175                android:value="com.google.firebase.components.ComponentRegistrar" />
+175-->[com.google.firebase:firebase-messaging:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/0d868f47f3ce2ebf6bf492cbb53587da/firebase-messaging-21.0.1/AndroidManifest.xml:41:17-82
+176            <meta-data
+176-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:32:13-34:85
+177                android:name="com.google.firebase.components:com.google.firebase.iid.Registrar"
+177-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:33:17-96
+178                android:value="com.google.firebase.components.ComponentRegistrar" />
+178-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:34:17-82
+179            <meta-data
+179-->[com.google.firebase:firebase-datatransport:17.0.10] /home/tareq/.gradle/caches/transforms-2/files-2.1/fd55a8da2704ced8848f07741f017f88/firebase-datatransport-17.0.10/AndroidManifest.xml:28:13-30:85
+180                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+180-->[com.google.firebase:firebase-datatransport:17.0.10] /home/tareq/.gradle/caches/transforms-2/files-2.1/fd55a8da2704ced8848f07741f017f88/firebase-datatransport-17.0.10/AndroidManifest.xml:29:17-115
+181                android:value="com.google.firebase.components.ComponentRegistrar" />
+181-->[com.google.firebase:firebase-datatransport:17.0.10] /home/tareq/.gradle/caches/transforms-2/files-2.1/fd55a8da2704ced8848f07741f017f88/firebase-datatransport-17.0.10/AndroidManifest.xml:30:17-82
+182            <meta-data
+182-->[com.google.firebase:firebase-installations:16.3.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/a90b8639cca1c0836e0c94dc2d001b34/firebase-installations-16.3.5/AndroidManifest.xml:18:13-20:85
+183                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+183-->[com.google.firebase:firebase-installations:16.3.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/a90b8639cca1c0836e0c94dc2d001b34/firebase-installations-16.3.5/AndroidManifest.xml:19:17-127
+184                android:value="com.google.firebase.components.ComponentRegistrar" />
+184-->[com.google.firebase:firebase-installations:16.3.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/a90b8639cca1c0836e0c94dc2d001b34/firebase-installations-16.3.5/AndroidManifest.xml:20:17-82
+185            <!--
+186                This registrar is not defined in the dynamic-module-support sdk itself to allow non-firebase
+187                clients to use it as well, by defining this registrar in their own core/common library.
+188            -->
+189            <meta-data
+189-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:43:13-45:85
+190                android:name="com.google.firebase.components:com.google.firebase.dynamicloading.DynamicLoadingRegistrar"
+190-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:44:17-121
+191                android:value="com.google.firebase.components.ComponentRegistrar" />
+191-->[com.google.firebase:firebase-common:19.5.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/bf8a736e43c59ebfeab5220146b954b2/firebase-common-19.5.0/AndroidManifest.xml:45:17-82
+192        </service>
+193
+194        <activity
+194-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:23:9-27:75
+195            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+195-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:24:13-93
+196            android:excludeFromRecents="true"
+196-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:25:13-46
+197            android:exported="false"
+197-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:26:13-37
+198            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+198-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:27:13-72
+199        <!--
+200            Service handling Google Sign-In user revocation. For apps that do not integrate with
+201            Google Sign-In, this service will never be started.
+202        -->
+203        <service
+203-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:33:9-37:51
+204            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+204-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:34:13-89
+205            android:exported="true"
+205-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:35:13-36
+206            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+206-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:36:13-107
+207            android:visibleToInstantApps="true" />
+207-->[com.google.android.gms:play-services-auth:19.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/876e2bde998d85dd4ed781a8c5d965d2/play-services-auth-19.0.0/AndroidManifest.xml:37:13-48
+208
+209        <receiver
+209-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:37:9-44:20
+210            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+210-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:38:13-78
+211            android:exported="true"
+211-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:39:13-36
+212            android:permission="com.google.android.c2dm.permission.SEND" >
+212-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:40:13-73
+213            <intent-filter>
+213-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:41:13-43:29
+214                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+214-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:65:3-67
+214-->/home/tareq/Desktop/New Folder 1/Domination/android/AndroidManifest.xml:65:11-64
+215            </intent-filter>
+216        </receiver>
+217
+218        <activity
+218-->[com.google.android.gms:play-services-base:17.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/8460c17c1f878ab88a902a1443664175/play-services-base-17.1.0/AndroidManifest.xml:23:9-26:75
+219            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+219-->[com.google.android.gms:play-services-base:17.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/8460c17c1f878ab88a902a1443664175/play-services-base-17.1.0/AndroidManifest.xml:24:13-79
+220            android:exported="false"
+220-->[com.google.android.gms:play-services-base:17.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/8460c17c1f878ab88a902a1443664175/play-services-base-17.1.0/AndroidManifest.xml:25:13-37
+221            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+221-->[com.google.android.gms:play-services-base:17.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/8460c17c1f878ab88a902a1443664175/play-services-base-17.1.0/AndroidManifest.xml:26:13-72
+222
+223        <meta-data
+223-->[com.google.android.gms:play-services-basement:18.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/6fa9b751459c45c0f0027df9f968138d/play-services-basement-18.1.0/AndroidManifest.xml:21:9-23:69
+224            android:name="com.google.android.gms.version"
+224-->[com.google.android.gms:play-services-basement:18.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/6fa9b751459c45c0f0027df9f968138d/play-services-basement-18.1.0/AndroidManifest.xml:22:13-58
+225            android:value="@integer/google_play_services_version" />
+225-->[com.google.android.gms:play-services-basement:18.1.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/6fa9b751459c45c0f0027df9f968138d/play-services-basement-18.1.0/AndroidManifest.xml:23:13-66
+226
+227        <service
+227-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+228            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+228-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+229            android:exported="false" >
+229-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+230            <meta-data
+230-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+231                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+231-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+232                android:value="cct" />
+232-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/b3b6db4d6748a07c5a47729529aea2a0/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+233        </service>
+234        <service
+234-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:26:9-30:19
+235            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+235-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:27:13-117
+236            android:exported="false"
+236-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:28:13-37
+237            android:permission="android.permission.BIND_JOB_SERVICE" >
+237-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:29:13-69
+238        </service>
+239
+240        <receiver
+240-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:32:9-34:40
+241            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+241-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:33:13-132
+242            android:exported="false" /> <!-- The activities will be merged into the manifest of the hosting app. -->
+242-->[com.google.android.datatransport:transport-runtime:2.2.5] /home/tareq/.gradle/caches/transforms-2/files-2.1/3f29da1658f964613701e840f5d6bc5d/transport-runtime-2.2.5/AndroidManifest.xml:34:13-37
+243        <activity
+243-->[com.google.android.play:core-common:2.0.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/34983745e250cabc4d95b4db24118512/core-common-2.0.3/AndroidManifest.xml:14:9-18:65
+244            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+244-->[com.google.android.play:core-common:2.0.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/34983745e250cabc4d95b4db24118512/core-common-2.0.3/AndroidManifest.xml:15:13-93
+245            android:exported="false"
+245-->[com.google.android.play:core-common:2.0.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/34983745e250cabc4d95b4db24118512/core-common-2.0.3/AndroidManifest.xml:16:13-37
+246            android:stateNotNeeded="true"
+246-->[com.google.android.play:core-common:2.0.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/34983745e250cabc4d95b4db24118512/core-common-2.0.3/AndroidManifest.xml:17:13-42
+247            android:theme="@style/Theme.PlayCore.Transparent" />
+247-->[com.google.android.play:core-common:2.0.3] /home/tareq/.gradle/caches/transforms-2/files-2.1/34983745e250cabc4d95b4db24118512/core-common-2.0.3/AndroidManifest.xml:18:13-62
+248    </application>
+249
+250</manifest>

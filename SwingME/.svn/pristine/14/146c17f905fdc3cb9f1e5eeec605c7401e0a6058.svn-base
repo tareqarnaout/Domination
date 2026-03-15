@@ -1,0 +1,153 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
+        mavenLocal()
+    }
+    dependencies {
+        classpath group: 'org.multi-os-engine', name: 'moe-gradle', version: '1.10.2'
+    }
+    // this is here to tell gradle to refresh the moe dependency in the event i am trying a snapshot
+    // but this does not seem to work instead if the snapshot is sticky i need to go into Intelij/Android Studio
+    // right-click on the project name in the Gradle Tool Window and select Refresh dependencies from the context menu.
+    //configurations.all {
+    //    resolutionStrategy.cacheChangingModulesFor 60, 'seconds'
+    //}
+    // or "./gradlew dependencies --refresh-dependencies"
+}
+
+plugins {
+    id 'maven-publish'
+    id 'signing'
+}
+
+apply plugin: 'moe-sdk'
+
+sourceCompatibility = "1.8"
+targetCompatibility = "1.8"
+
+sourceSets {
+    main {
+        java {
+            srcDirs('src')
+        }
+        resources {
+            srcDirs('res')
+        }
+    }
+}
+
+tasks.jar {
+    from("iosmeimg") {
+        into("META-INF/moe-lib/ios-res/iosmeimg")
+    }
+    from(".") {
+        include "proguard.append.cfg"
+        into("META-INF/moe-lib")
+    }
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    compileOnly files(moe.platformJar, moe.sdk.coreJar)
+    // maybe could use 'compileOnly' as swingme is needed, but the main app should be already depending on it
+    implementation project(":SwingME")
+}
+
+group = 'org.swingme'
+version = '1.1.0'
+
+task sourcesJar(type: Jar) {
+    from sourceSets.main.allJava
+    classifier = 'sources'
+}
+
+task javadocJar(type: Jar) {
+    from javadoc
+    classifier = 'javadoc'
+
+    tasks.javadoc {
+        options.addBooleanOption('Xdoclint:none', true)
+    }
+}
+
+// docs: https://docs.gradle.org/4.10.1/userguide/publishing_maven.html
+// to create maven central deployment run './gradlew stagingZip'
+// to install to local maven: './gradlew publishToMavenLocal'
+publishing {
+    publications {
+
+        mavenJava(MavenPublication) {
+            artifactId = 'swingme-binding-ios'
+            from components.java
+            artifact sourcesJar
+            artifact javadocJar
+
+            pom {
+                name = 'Swingme Binding iOS'
+                description = 'Binding to allow SwingME app to run natively on iOS'
+                url = 'http://swingme.org'
+                licenses {
+                    license {
+                        name.set('LGPL 3.0')
+                        url.set('https://www.gnu.org/licenses/lgpl-3.0.html')
+                    }
+                }
+                developers {
+                    developer {
+                        name = 'Yura'
+                        email = 'yura@yura.net'
+                        organizationUrl = 'http://yura.net/'
+                    }
+                }
+                scm {
+                    connection.set('scm:svn:https://svn.code.sf.net/p/swingme/code/iOSME')
+                    developerConnection.set('scm:svn:https://svn.code.sf.net/p/swingme/code/iOSME')
+                    url.set('https://sourceforge.net/p/swingme/code/HEAD/tree/iOSME')
+                }
+
+                withXml {
+                    asNode().dependencies.dependency.findAll() { node ->
+                        node.artifactId.text().equalsIgnoreCase('swingme')
+                    }.each() { node ->
+                        node.groupId*.value = 'org.swingme'
+                        node.artifactId*.value = 'swingme'
+                        node.version*.value = '1.8.1'
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            // change to point to your repo, e.g. http://my.org/repo
+            url = "$buildDir/staging"
+        }
+    }
+}
+
+// ATTENTION!! you MUST set 'signing.gnupg.passphrase' in your 'gradle.properties' (NOT local.properties)
+// optionally you can also set 'signing.gnupg.keyName'
+
+// for full list of properties look in: https://github.com/gradle/gradle/blob/master/platforms/software/signing/src/main/java/org/gradle/security/internal/gnupg/GnupgSignatoryFactory.java
+// and how to use them look in: https://github.com/gradle/gradle/blob/v4.10.1/subprojects/signing/src/main/java/org/gradle/plugins/signing/signatory/internal/gnupg/GnupgSignatory.java
+
+// change command to 'gpg', as default seems to be 'gpg2'
+ext["signing.gnupg.executable"] = "gpg"
+// ext["signing.gnupg.useLegacyGpg"] = "true" // NOT NEEDED
+
+signing {
+    useGpgCmd()
+    sign publishing.publications.mavenJava
+}
+
+task stagingZip(type: Zip, dependsOn: publishMavenJavaPublicationToMavenRepository) {
+    from "$buildDir/staging"
+    archiveName = "swingme-binding-ios-${version}.zip"
+    destinationDir = file("$buildDir/distributions")
+}

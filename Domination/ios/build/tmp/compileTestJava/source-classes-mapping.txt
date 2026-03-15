@@ -1,0 +1,6 @@
+javax/microedition/lcdui/ImageTest.java
+ javax.microedition.lcdui.ImageTest
+ javax.microedition.lcdui.ImageTest$1
+ javax.microedition.lcdui.ImageTest$2
+net/yura/domination/engine/translation/ResourceBundleTest.java
+ net.yura.domination.engine.translation.ResourceBundleTest

@@ -1,0 +1,20 @@
+apply plugin: 'java-library'
+
+compileJava {
+    targetCompatibility = 1.8
+    sourceCompatibility = 1.8
+    options.encoding = "cp1252"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src', 'src_se', '../UtilME/src', '../UtilME/src_se']
+        }
+    }
+}
+
+dependencies {
+    compileOnly fileTree(dir: 'lib', include: ['*.jar'])
+    api fileTree(dir: '../UtilME/lib', include: ['*.jar'])
+}

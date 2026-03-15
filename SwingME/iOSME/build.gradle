@@ -1,0 +1,120 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
+        mavenLocal()
+    }
+    dependencies {
+        classpath group: 'org.multi-os-engine', name: 'moe-gradle', version: '1.10.2'
+    }
+}
+
+plugins { id 'maven-publish'; id 'signing' }
+apply plugin: 'moe-sdk'
+
+sourceCompatibility = "1.8"
+targetCompatibility = "1.8"
+
+compileJava {
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+    // ISO-8859-1 for encoding safety + No Annotation Processing
+    options.encoding = "ISO-8859-1"
+    options.compilerArgs << "-proc:none"
+}
+
+sourceSets {
+    main {
+        java { srcDirs('src') }
+        resources { srcDirs('res') }
+    }
+}
+
+dependencies {
+    implementation project(':')
+    implementation 'org.jetbrains:annotations:13.0'
+}
+
+// Keep your existing group, version, and publishing tasks at the bottom
+group = 'org.swingme'
+version = '1.1.0'
+
+task sourcesJar(type: Jar) {
+    from sourceSets.main.allJava
+    classifier = 'sources'
+}
+
+task javadocJar(type: Jar) {
+    from javadoc
+    classifier = 'javadoc'
+
+    tasks.javadoc {
+        options.addBooleanOption('Xdoclint:none', true)
+    }
+}
+
+// Publishing setup
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = 'swingme-binding-ios'
+            from components.java
+            artifact sourcesJar
+            artifact javadocJar
+
+            pom {
+                name = 'Swingme Binding iOS'
+                description = 'Binding to allow SwingME app to run natively on iOS'
+                url = 'http://swingme.org'
+                licenses {
+                    license {
+                        name.set('LGPL 3.0')
+                        url.set('https://www.gnu.org/licenses/lgpl-3.0.html')
+                    }
+                }
+                developers {
+                    developer {
+                        name = 'Yura'
+                        email = 'yura@yura.net'
+                        organizationUrl = 'http://yura.net/'
+                    }
+                }
+                scm {
+                    connection.set('scm:svn:https://svn.code.sf.net/p/swingme/code/iOSME')
+                    developerConnection.set('scm:svn:https://svn.code.sf.net/p/swingme/code/iOSME')
+                    url.set('https://sourceforge.net/p/swingme/code/HEAD/tree/iOSME')
+                }
+
+                withXml {
+                    asNode().dependencies.dependency.findAll() { node ->
+                        node.artifactId.text().equalsIgnoreCase('swingme')
+                    }.each() { node ->
+                        node.groupId*.value = 'org.swingme'
+                        node.artifactId*.value = 'swingme'
+                        node.version*.value = '1.8.1'
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            url = "$buildDir/staging"
+        }
+    }
+}
+
+// Signing setup
+ext["signing.gnupg.executable"] = "gpg"
+
+signing {
+    useGpgCmd()
+    sign publishing.publications.mavenJava
+}
+
+task stagingZip(type: Zip, dependsOn: publishMavenJavaPublicationToMavenRepository) {
+    from "$buildDir/staging"
+    archiveName = "swingme-binding-ios-${version}.zip"
+    destinationDir = file("$buildDir/distributions")
+}

@@ -1,0 +1,33 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+archivesBaseName = 'HelloWorld'
+
+application {
+    mainClassName = 'org.me4se.MIDletRunner'
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': project.mainClassName,
+                'MIDlet-1': 'Hello World,,hello.world.HelloWorld'
+        )
+    }
+}
+
+run {
+    args 'hello.world.HelloWorld'
+}
+
+dependencies {
+    implementation rootProject
+    implementation 'org.swingme:swingme-binding-desktop:4.0.0'
+}

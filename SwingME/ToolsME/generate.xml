@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="UtilMEGen" default="build-generate" basedir=".">
+
+
+    <import file="nbproject/build-impl.xml"/>
+
+
+    <!-- REAL PROTO -->
+    <property name="outdir" value="${basedir}/test"/>
+    <property name="srcdir" value="${basedir}"/>
+    <property name="proto" value="${basedir}/test.proto"/>
+
+    <target name="protoc" description="generate proto files">
+        <exec executable="${basedir}/proto/protoc.exe">
+          <arg value="--java_out=${outdir}" />
+          <arg value="--proto_path=${srcdir}" />
+          <arg value="${proto}" />
+        </exec>
+    </target>
+
+
+
+
+
+
+<!--
+    ./dist/${ant.project.name}.jar
+    this does not work as it gives
+    \dist\UtilMEGen.jar
+    but the dist file is actually
+    \dist\ToolsME.jar
+-->
+    <path id="class.path">
+        <fileset dir="./dist/">
+            <include name="**/*.jar" />
+        </fileset>
+    </path>
+
+
+    <target name="build-generate" description="build first then generate the persistance manager class">
+
+        <delete dir="${outdir}/net/yura/mobile/gen/" includes="**"/>
+
+        <antcall target="jar"/>
+        <antcall target="generate"/>
+    </target>
+
+
+    <target name="generate" description="generate the persistance manager class">
+        <property name="cp" refid="class.path"/>
+        <echo message="class path = ${cp}"/>
+
+        <taskdef classname="net.yura.tools.mobilegen.MobileXmlGen" classpathref="class.path" name="gen-xml"/>
+        <gen-xml
+            classNamesFile="${basedir}/generate.properties"
+            outputPackage="net.yura.mobile.gen"
+            outputClass="XMLAccess"
+            sourceRoot="${outdir}"/>
+
+        <taskdef classname="net.yura.tools.mobilegen.MobileJsonGen" classpathref="class.path" name="gen-json"/>
+        <gen-json
+            classNamesFile="${basedir}/generate.properties"
+            outputPackage="net.yura.mobile.gen"
+            outputClass="JSONAccess"
+            sourceRoot="${outdir}"/>
+
+        <taskdef classname="net.yura.tools.mobilegen.MobileBinGen" classpathref="class.path" name="gen-bin"/>
+        <gen-bin
+            classNamesFile="${basedir}/generate.properties"
+            outputPackage="net.yura.mobile.gen"
+            outputClass="BinAccess"
+            sourceRoot="${outdir}"/>
+
+        <taskdef classname="net.yura.tools.mobilegen.MobileProtoGen" classpathref="class.path" name="gen-proto"/>
+        <gen-proto
+            protoSource="${basedir}/test.proto"
+            objectPackage="net.yura.tools.mobilegen.model"
+            extendClass="ProtoFileUtil"
+            outputPackage="net.yura.mobile.gen"
+            outputClass="ProtoAccess"
+            sourceRoot="${outdir}"
+            />
+
+        <taskdef classname="net.yura.tools.mobilegen.MobileProtoGen" classpathref="class.path" name="gen-proto"/>
+        <gen-proto
+            protoSource="${basedir}/test.proto"
+            objectPackage="net.yura.tools.mobilegen.model"
+            extendClass="ProtoFileUtil"
+            outputPackage="net.yura.mobile.gen"
+            outputClass="ProtoAccess2"
+            sourceRoot="${outdir}"
+
+            publicEnums="true"
+            skipDeprecated="true"
+            split="true"
+            obfuscate="true"
+            />
+    </target>
+
+</project>

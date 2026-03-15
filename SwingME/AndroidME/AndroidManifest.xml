@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="net.yura.mobile">
+
+    <uses-sdk android:targetSdkVersion="35"
+        tools:overrideLibrary="android.support.fragment,android.arch.lifecycle,com.google.android.gms.games,com.google.android.gms.auth.api.phone,com.google.android.gms.tasks,com.google.android.gms.auth.api,com.google.android.gms.base,android.support.coreutils,android.support.coreui,android.support.mediacompat,android.support.v4,com.google.android.gms.common,com.google.android.gms.auth,android.support.compat,com.google.android.gms.drive,com.google.android.play.corecommon,com.google.android.play.appupdate,com.google.firebase,com.google.firebase.messaging,com.google.firebase.iid,com.google.firebase.iid.internal,com.google.firebase.analytics.connector,com.google.android.gms.stats,androidx.core,androidx.fragment,androidx.legacy.coreui,androidx.legacy.coreutils,androidx.loader,androidx.viewpager,androidx.coordinatorlayout,androidx.drawerlayout,androidx.slidingpanelayout,androidx.customview,androidx.swiperefreshlayout,androidx.asynclayoutinflater,androidx.versionedparcelable,androidx.lifecycle,androidx.lifecycle.viewmodel,androidx.lifecycle.livedata,androidx.lifecycle.livedata.core,androidx.arch.core,androidx.documentfile,androidx.localbroadcastmanager,androidx.print,androidx.interpolator,androidx.cursoradapter,com.google.android.gms.cloudmessaging,com.google.firebase.datatransport,com.google.firebase.installations,com.google.firebase.installations.interop,com.google.android.datatransport.backend.cct,com.google.firebase.components,com.google.firebase.encoders.json,com.google.android.datatransport.runtime,com.google.android.datatransport" />
+
+    <application>
+        <activity android:name="net.yura.android.WebViewActivity" android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|uiMode|screenSize|smallestScreenSize" android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <service android:name="net.yura.android.push.FCMIntentService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

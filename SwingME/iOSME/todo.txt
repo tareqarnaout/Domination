@@ -1,0 +1,32 @@
+Bugs:
+
+Theo iPhone keyboard did not work after first use once
+
+on M1 Mac laptop the two fingers scroll does not work in SwimgME ScrollPane
+ - https://developer.apple.com/documentation/uikit/uipangesturerecognizer?language=objc
+ - panGesture.allowedScrollTypesMask = UIScrollTypeMask.continuous
+ - https://developer.apple.com/documentation/uikit/uipangesturerecognizer/3538978-allowedscrolltypesmask
+
+big image scrolling is too slow on iPhone 5 (button click response is also slow)
+ - could using CGLayerRef fix this??
+
+Nice to have:
+
+when app is launched in-call, the logo is squashed and cropped
+WebKitView is pushed down instead of resized in-call/double-statusBar-height
+double tap on status-bar should scroll to the top
+apple keyboard trackpad mode does not work for moving curser in text views (use UITextInput instead of UIKeyInput)
+Force click can be right click
+when optionpane with text box opens, the textbox should become focused and the keyboard should open
+WebViewControllear: back button does not navigate back
+animation causes lots of repaints even when its behind a opaque dialog? (also on android)
+add fill drawable to slider so it can draw fill state on iOS
+load file browser does not allow listing in assets folders
+strange delay in getting click events
+lines look a bit messed up, sometimes thickness is 1px, sometimes 2px
+dotted lines (like used in metal) do not work
+metal radio button circle looks wrong
+metal scroll bar click scrolls too much
+do i want long swimgme toasts to display on more then 1 line?
+
+

@@ -1,0 +1,151 @@
+<html>
+<head>
+<title>SwingME: Setting up Android</title>
+
+</head>
+<body>
+
+<h1>Swing ME Android Guide</h1>
+
+<h3>Advantages of SwingME apps over native Android Apps</h3>
+
+<blockquote>
+
+<ul>
+<li>quick testing using me4se instead of having to use the Android emulator for everything</li>
+<li>no limit on number of views nesting</li>
+<li>you can write graphical apps that run on J2SE and Android and take advantage of everything they have in common plus <a href="https://sourceforge.net/p/swingme/code/HEAD/tree/me4se/src/android/graphics/ColorMatrix.java">ColorMatrix</a> as me4se adds this class</li>
+<li>You can use the same tool (<a href="http://thing.sourceforge.net/">ThinG</a>) to design the UI for all version of your app</li>
+<li>libraries can have resources bundled in a jar. SwingME uses standard java rescources and not android ones.</li>
+<li>Nice bounce effect on all scrolling areas, even if native Android Lists do not bounce</li>
+</ul>
+
+</blockquote>
+
+
+
+
+
+
+
+<h3>Advantages of native Android over SwingME</h3>
+
+<blockquote>
+
+<ul>
+<li>Transitions from screen to screen</li>
+<li>ScrollPane supports thumb scroller, for dragging</li>
+<li>ScrollBar is shown only when needed, and fades away</li>
+<li>Lists:
+
+
+<ul>
+<li>faster when the renderer is very complex</li>
+<li>optimised, buffered, creates multiple components</li>
+<li>if items are of different size, it does not need to check ALL the sizes to know how big to make the scrollbar</li>
+<li>supports sections</li>
+<li>header+footer (items in the list that are unrelated to the rest of the list and are at the top or bottom)</li>
+<li>supports fading when scrolling</li>
+<li>supports position overlay, show you what section you are in, in the list</li>
+<li>search and filtering out of the box</li>
+<li>sections can be collapsed and expanded</li>
+<li>multiple/single edit mode in lists support out of the box</li>
+</ul>
+
+
+</li>
+</ul>
+
+</blockquote>
+
+
+
+
+
+
+
+<h3>Setting up Android to Build a SwingME app</h3>
+
+<blockquote>
+
+<p>
+Here is a guide on building a SwingME app for Android. there may be a better way of doing this, but i have not worked that out yet, so for now this is what i do. 
+</p>
+
+<p>
+From the File menu select "New" then "Other"
+</p>
+
+<div align="center">
+<img src="helloworld/stepa1.PNG">
+</div>
+
+<p>
+Give your project a name, and tick the minimum Android API level for SwingME 1.6
+</p>
+
+<div align="center">
+<img src="helloworld/stepa2.PNG">
+</div>
+
+<p>
+Include AndroidME as a library project. In your project properties, add the created project under the &lsquo;Libraries&rsquo; section of the &lsquo;Android&rsquo; category.
+</p>
+
+<div align="center">
+<img src="helloworld/stepa3.PNG">
+</div>
+
+
+
+<p>
+Now we need to create new Activity that will run the "AndroidMeActivity". Create a AndroidManifest.xml and put this into there:
+</p>
+
+<pre><span style='color: Teal; background-color: '>  1</span> <span style=' color: Blue;'>&lt;?</span><span style=' color: Maroon;'>xml</span> <span style=' color: Red;'>version</span>="<span style=' color: Blue;'>1.0</span>" <span style=' color: Red;'>encoding</span>="<span style=' color: Blue;'>utf-8</span>"<span style=' color: Blue;'>?&gt;</span>
+<span style='color: Teal; background-color: '>  2</span> <span style=' color: Blue;'>&lt;</span><span style=' color: Maroon;'>manifest</span> <span style=' color: Red;'>xmlns:android</span>="<span style=' color: Blue;'>http://schemas.android.com/apk/res/android</span>"
+<span style='color: Teal; background-color: '>  3</span>       <span style=' color: Red;'>package</span>="<span style=' color: Blue;'>hello.world</span>"
+<span style='color: Teal; background-color: '>  4</span>       <span style=' color: Red;'>android:versionCode</span>="<span style=' color: Blue;'>1</span>"
+<span style='color: Teal; background-color: '>  5</span>       <span style=' color: Red;'>android:versionName</span>="<span style=' color: Blue;'>1.0</span>"<span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '>  6</span>     <span style=' color: Blue;'>&lt;</span><span style=' color: Maroon;'>application</span> <span style=' color: Red;'>android:name</span>="<span style=' color: Blue;'>net.yura.android.AndroidMeApp</span>" <span style=' color: Red;'>android:icon</span>="<span style=' color: Blue;'>@drawable/icon</span>" <span style=' color: Red;'>android:label</span>="<span style=' color: Blue;'>@string/app_name</span>" <span style=' color: Red;'>android:theme</span>="<span style=' color: Blue;'>@style/android:Theme.Light.NoTitleBar</span>"<span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '>  7</span>         <span style=' color: Blue;'>&lt;</span><span style=' color: Maroon;'>activity</span> <span style=' color: Red;'>android:name</span>="<span style=' color: Blue;'>net.yura.android.AndroidMeActivity</span>"
+<span style='color: Teal; background-color: '>  8</span>                   <span style=' color: Red;'>android:launchMode</span>="<span style=' color: Blue;'>singleTask</span>"
+<span style='color: Teal; background-color: '>  9</span>                   <span style=' color: Red;'>android:label</span>="<span style=' color: Blue;'>@string/app_name</span>"
+<span style='color: Teal; background-color: '> 10</span>                   <span style=' color: Red;'>android:windowSoftInputMode</span>="<span style=' color: Blue;'>adjustResize</span>"
+<span style='color: Teal; background-color: '> 11</span>                   <span style=' color: Red;'>android:configChanges</span>="<span style=' color: Blue;'>orientation|keyboard|keyboardHidden</span>"<span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 12</span>             <span style=' color: Blue;'>&lt;</span><span style=' color: Maroon;'>intent-filter</span><span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 13</span>                 <span style=' color: Blue;'>&lt;</span><span style=' color: Maroon;'>action</span> <span style=' color: Red;'>android:name</span>="<span style=' color: Blue;'>android.intent.action.MAIN</span>" /<span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 14</span>                 <span style=' color: Blue;'>&lt;</span><span style=' color: Maroon;'>category</span> <span style=' color: Red;'>android:name</span>="<span style=' color: Blue;'>android.intent.category.LAUNCHER</span>" /<span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 15</span>             <span style=' color: Blue;'>&lt;</span>/<span style=' color: Maroon;'>intent-filter</span><span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 16</span>         <span style=' color: Blue;'>&lt;</span>/<span style=' color: Maroon;'>activity</span><span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 17</span>     <span style=' color: Blue;'>&lt;</span>/<span style=' color: Maroon;'>application</span><span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 18</span> <span style=' color: Blue;'>&lt;</span>/<span style=' color: Maroon;'>manifest</span><span style=' color: Blue;'>&gt;</span>
+<span style='color: Teal; background-color: '> 19</span> </pre>
+
+<p>
+The way the that AndroidME knows what to start is by looking for a .jad file inside your "assets" dir,
+this file will be the ONLY file inside your assets dir as all your other app assets will be added as extra source folders in the "Source" tab of "Java Build Path"
+</p>
+
+<p>
+Here is an example of what will go inside the jad file, unlike J2ME jad files no additional fields are needed.
+</p>
+
+<pre>MIDlet-1: TestMIDlet,,net.yura.mobile.test.MyMidlet</pre>
+
+<p>
+You can specify multiple files that extend Midlet like this:
+</p>
+
+<pre>MIDlet-1: TestMIDlet,,net.yura.mobile.test.MyMidlet
+MIDlet-2: HelloMIDlet,,net.yura.mobile.test.SimpleMidlet
+MIDlet-3: AndroidTest,,net.yura.android.TestMIDlet</pre>
+
+<p>
+Then when the Activity is launched it will present the user with a list of Apps to run
+</p>
+
+</blockquote>
+
+</body>
+</html>

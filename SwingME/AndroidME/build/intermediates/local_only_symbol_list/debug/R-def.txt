@@ -1,0 +1,17 @@
+R_DEF: Internal format may change without notice
+local
+style AndroidME
+style AndroidME.Light
+style AndroidME.Light.DarkDialog
+style Dialog
+style Dialog.Light
+style NoActionBar
+style NoActionBar.Light
+style NoActionBar.Light.DarkDialog
+style Theme
+style Theme.DeviceDefault.Dialog.Alert
+style Theme.DeviceDefault.Light.Dialog.Alert
+style Theme.Holo.Dialog.Alert
+style Theme.Holo.Light.Dialog.Alert
+style Theme.Light
+style Theme.Light.DarkDialog

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="me4se" default="build" basedir=".">
+
+    <property file="nbproject/project.properties"/>
+    <property file="nbproject/private/private.properties"/>
+
+  <property name="version" value="3.1.9" />	
+	<property environment="env"/>
+	<!--<property name="wtk.home" value="${env.WTK_HOME}" />-->
+	<!--<property name="wtk.home" value="C:\Program Files\NetBeans 6.7.1\mobility8\Java_ME_platform_SDK_3.0" />-->
+	<property name="wtk.home" value="C:\Program Files\NetBeans 6.5.1\mobility8\WTK2.5.2" />
+
+	<!-- depends on xme4se(?)
+
+	<target name="jsr_overview">
+		<mkdir dir="www/status" />
+		<javadoc packagenames="javax.microedition.media.*,javax.microedition.rms.*,javax.microedition.lcdui.*,javax.microedition.pki.*,javax.microedition.midlet.*,javax.microedition.io.*" protected="yes" sourcepath="src" destdir="doc/status" classpath="lib/png.zip:lib/kobjects-j2se.jar">
+			//  classpaht="..." 
+
+			<doclet name="org.me4se.doc.JsrDoclet" path="classes">
+
+				// path="classes:lib/kxml2.zip:lib/ksoap2-j2se.jar:lib/jdbcutils.jar" 
+
+			</doclet>
+		</javadoc>
+	</target>
+
+    -->
+
+	<target name="build-src">
+		<mkdir dir="dist" />
+		<!-- delete would kill other dist parts! -->
+
+		<zip zipfile="dist/me4se-src-${version}.zip">
+                    <fileset dir="src"/>
+                    <fileset dir="opt/swingme/src"/>
+		</zip>
+
+		<zip zipfile="dist/opt-src.zip">
+                    <fileset dir="opt/location/src"/>
+                    <fileset dir="opt/contactless/src"/>
+                    <fileset dir="opt/bluetooth/src"/>
+                    <fileset dir="opt/pim/src"/>
+		</zip>
+
+		<zip zipfile="dist/m3gbasic-src.zip" basedir="opt/m3g_basic/src"/>
+	</target>
+
+  <!--
+	<target name="build-uidemo">
+
+		<taskdef resource="antenna.properties" classpath="lib/antenna-bin-0.9.15.jar" />
+		
+		<delete dir="tmpclasses" />
+		<mkdir dir="tmpclasses" />
+
+		<mkdir dir="dist" />
+		<delete file="dist/uidemo.*" />
+
+		<wtkjad jadfile="dist/uidemo-${version}.jad" jarfile="dist/uidemo.jar" name="UIDemo" vendor="Michael Kroll" version="1.0.0">
+			<midlet name="UIDemo" class="org.me4se.samples.ui.UIDemo" />
+		</wtkjad>
+		
+		<wtkbuild srcdir="samples" source="1.5" target="1.5" includes="org/me4se/samples/ui/*" destdir="tmpclasses" preverify="false" />
+
+		<wtkpackage jarfile="dist/uidemo-${version}.jar" jadfile="dist/uidemo-${version}.jad">
+			<fileset dir="tmpclasses" />
+			<fileset dir="res" />
+		</wtkpackage>
+
+		<wtkpreverify jarfile="dist/uidemo-${version}.jar" jadfile="dist/uidemo-${version}.jad" />
+		<delete dir="tmpclasses" />		
+		
+		<copy file="dist/uidemo-${version}.jar" tofile="www/samples/uidemo.zip" />
+	</target>
+	-->
+
+	<target name="build-jars" depends="clean">
+		<mkdir dir="dist" />
+
+		<mkdir dir="tmpclasses" />
+
+		<unzip src="lib/kobjects-j2se.jar" dest="tmpclasses" overwrite="true">
+			<patternset>
+				<include name="org/kobjects/util/Csv.class" />
+				<include name="org/kobjects/pim/PimField.class" />
+			  <include name="org/kobjects/pim/PimItem.class" />
+				<include name="org/kobjects/pim/PimParser.class" />
+				<include name="org/kobjects/pim/PimWriter.class" />
+				<include name="org/kobjects/pim/VCard.class" />			
+				<include name="org/kobjects/io/LookAheadReader.class" />
+			</patternset>
+		</unzip>
+
+		<javac srcdir="src;opt/pim/src;opt/m3g/src;opt/contactless/src;opt/location/src;opt/bluetooth/src;opt/bluetooth/src_gcfimpl_avetanabt;opt/swingme/src" source="1.4" classpath="lib/emptycommapi.jar;opt/m3g/lib/jogl.jar;opt/contactless/lib/Phidget21.jar;opt/bluetooth/lib/avetanaBluetooth.jar;lib/Grasshopper.jar;opt/swingme/lib/SwingME.jar" destdir="tmpclasses" debug="on" target="1.4" encoding="Cp1252">
+
+		</javac>
+
+		<mkdir dir="dist" />
+		<jar jarfile="dist/me4se-${version}.jar">
+			<fileset dir="tmpclasses">
+				<include name="**/*.class" />
+				<include name="**/vcards.txt" />
+				<include name="META-INF/**" />
+        <exclude name="javax/bluetooth/**"/>
+        <exclude name="javax/obex/**"/>
+			</fileset>
+			<fileset dir="res">
+				<include name="*.png" />
+				<include name="*.jpg" />
+				<include name="*.txt" />
+			</fileset>
+		</jar>
+
+		<jar jarfile="dist/midletrunner.jar">
+    <manifest>
+      <attribute name="Class-Path" value="BrowserLauncher2.jar" />
+    </manifest>
+			<fileset dir="tmpclasses">
+				<include name="**/*.class" />
+				<exclude name="org/me4se/psi/java1/gcf/serversocket/*.class" />
+				<exclude name="org/me4se/psi/java2/**/*.*" />
+				<exclude name="org/me4se/psi/comm/**/*.*" />
+				<exclude name="org/me4se/impl/jam/*.class" />
+				<exclude name="javax/microedition/m3g/**"/>
+				<exclude name="javax/bluetooth/**"/>
+				<exclude name="javax/obex/**"/>
+				<include name="META-INF/**" />
+			</fileset>
+			<fileset dir="res">
+				<include name="*.png" />
+			</fileset>
+		</jar>
+
+	  <jar jarfile="dist/opt.jar">
+	     <fileset dir="tmpclasses">
+	     	 <include name="javax/microedition/pim/*.class"/>
+	     	 <include name="javax/microedition/pim/*.txt"/>
+	     	 <include name="javax/microedition/contactless/*.class"/>
+	     	 <include name="javax/microedition/contactless/ndef/*.class"/>
+	     	 <include name="javax/microedition/contactless/rf/*.class"/>
+	     	 <include name="javax/microedition/contactless/sc/*.class"/>
+	     	 <include name="javax/microedition/contactless/visual/*.class"/>	     	
+	     	 <include name="javax/microedition/location/*.class"/>
+	     	 <include name="javax/bluetooth/*.class"/>
+	     	 <include name="javax/obex/*.class"/>
+	     </fileset>
+	  </jar>
+		
+    <jar jarfile="dist/opt_avetana_bt.jar">
+       <fileset dir="tmpclasses">
+         <include name="org/me4se/psi/java1/gcf/btspp/*.class"/>
+       </fileset>
+    </jar>
+		
+		<jar jarfile="dist/me4se3d.jar">
+		  <fileset dir="tmpclasses">
+			<include name="javax/microedition/m3g/**"/>
+          </fileset>
+        </jar>
+
+
+        <!-- this is used in SwingME to scale images -->
+        <mkdir dir="${build.classes.dir}" />
+        <javac srcdir="opt/m3g_basic/src" source="1.4" target="1.4" classpath="dist/midletrunner.jar" destdir="${build.classes.dir}" debug="on">
+            <compilerarg value="-XDignore.symbol.file"/>
+        </javac>
+	<jar jarfile="dist/m3gbasic.jar">
+	  <fileset dir="${build.classes.dir}">
+	    <include name="javax/microedition/m3g/**"/>
+            <include name="javax/microedition/amms/**"/>
+          </fileset>
+        </jar>
+
+		<copy file="dist/midletrunner.jar" tofile="www/samples/me4se_applet.zip" overwrite="true" />		
+		
+		<!--delete dir="tmpclasses" /-->
+	</target>
+		
+
+<!--	<target name="build-m3g" depends="prepare">
+	
+	
+	</target>  -->
+
+	<target name="build" depends="build-jars,build-src"> <!-- build-uidemo -->
+
+	</target>
+
+
+
+    <target name="deploy" depends="build-jars" description="copy lib to some other places">
+        <copy file="dist/midletrunner.jar" todir="../SwingMETest/lib"/>
+        <copy file="dist/opt.jar" todir="../SwingMETest/lib"/><!-- PIM & BT -->
+        <copy file="dist/m3gbasic.jar" todir="../SwingMETest/lib"/><!-- SCALE DRAW & JPEG SAVE -->
+
+        <copy file="dist/midletrunner.jar" todir="../SwingME/lib"/>
+        <copy file="dist/opt.jar" todir="../SwingME/lib"/><!-- PIM & BT -->
+        <copy file="dist/m3gbasic.jar" todir="../SwingME/lib"/><!-- SCALE DRAW & JPEG SAVE -->
+
+        <copy file="dist/midletrunner.jar" todir="../ToolsME/lib"/>
+
+        <copy file="dist/midletrunner.jar" todir="../Domination/swingUI/lib"/>
+        <copy file="dist/m3gbasic.jar" todir="../Domination/swingUI/lib"/><!-- SCALE DRAW & JPEG SAVE -->
+    </target>
+
+        <target name="clean" description="del all build files">
+		<delete dir="tmpclasses" />
+                <delete dir="${build.dir}" />
+                <delete dir="dist" />
+        </target>
+        <target name="jar" depends="build-jars">
+        </target>
+
+	<target name="demo" depends="clean" description="demo compile">
+
+		<mkdir dir="tmpclasses" />
+
+		<mkdir dir="dist" />
+		<delete file="dist/uidemo.*" />
+
+		<javac debug="on" srcdir="samples" destdir="tmpclasses" source="1.4" target="1.4" classpath="dist/midletrunner.jar"/>
+		<copy todir="tmpclasses">
+			<fileset dir="res" includes="**/*.*"/>
+		</copy>
+		<jar destfile="dist/uidemo.jar" basedir="tmpclasses"/>
+	</target>
+
+
+
+
+
+
+    <!-- Generate javadoc jar -->
+    <target name="javadoc-zip">
+        <mkdir dir="${build.dir}/javadoc/midletrunner"/>
+        <javadoc destdir="${build.dir}/javadoc/midletrunner" sourcepath="src" use="yes"/>
+        <zip destfile="${dist.dir}/midletrunner-javadoc.zip" basedir="${build.dir}/javadoc/midletrunner"/>
+        
+        <mkdir dir="${build.dir}/javadoc/m3gbasic"/>
+        <javadoc destdir="${build.dir}/javadoc/m3gbasic" sourcepath="opt/m3g_basic/src" use="yes"/>
+        <zip destfile="${dist.dir}/m3gbasic-javadoc.zip" basedir="${build.dir}/javadoc/m3gbasic"/>
+        
+        <mkdir dir="${build.dir}/javadoc/opt"/>
+        <javadoc destdir="${build.dir}/javadoc/opt" use="yes">
+            <sourcepath>
+                <pathelement path="opt/location/src"/>
+                <pathelement path="opt/contactless/src"/>
+                <pathelement path="opt/bluetooth/src"/>
+            </sourcepath>
+        </javadoc>
+        <zip destfile="${dist.dir}/opt-javadoc.zip" basedir="${build.dir}/javadoc/opt"/>
+    </target>
+
+    <!-- Sign and checksum artifacts -->
+    <target name="sign-and-checksums">
+        <xmlproperty file="${pom.file}" prefix="pom"/>
+
+        <!-- replace . with / in group id -->
+        <loadresource property="groupId.path">
+            <propertyresource name="pom.project.groupId"/>
+            <filterchain>
+                <tokenfilter>
+                    <replacestring from="." to="/"/>
+                </tokenfilter>
+            </filterchain>
+        </loadresource>
+
+        <property name="bundle.dir" value="${staging.dir}/${groupId.path}/${pom.project.artifactId}/${pom.project.version}"/>
+        
+        <mkdir dir="${bundle.dir}"/>
+
+        <condition property="copy.jars">
+            <or>
+                <isset property="deployment.jar"/>
+                <isset property="sources.zip"/>
+                <isset property="javadoc.zip"/>
+            </or>
+        </condition>
+
+        <copy file="${pom.file}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}.pom"/>
+        <copy failonerror="${copy.jars}" file="${deployment.jar}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}.jar"/>
+        <copy failonerror="${copy.jars}" file="${sources.zip}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}-sources.jar"/>
+        <copy failonerror="${copy.jars}" file="${javadoc.zip}" tofile="${bundle.dir}/${pom.project.artifactId}-${pom.project.version}-javadoc.jar"/>
+
+        <fileset id="artifacts.to.sign" dir="${bundle.dir}" includes="*.jar,*.pom"/>
+
+        <checksum algorithm="md5">
+            <fileset refid="artifacts.to.sign"/>
+        </checksum>
+        <checksum algorithm="sha1">
+            <fileset refid="artifacts.to.sign"/>
+        </checksum>
+
+        <apply executable="gpg" failonerror="true">
+            <arg value="-ab"/><!-- armor & detach-sign -->
+            <arg value="--passphrase"/>
+            <arg value="${maven.sign.password}"/>
+            <arg value="--pinentry-mode"/>
+            <arg value="loopback"/>
+            <srcfile/>
+            <fileset refid="artifacts.to.sign"/>
+        </apply>
+        
+        <zip destfile="${dist.dir}/${pom.project.artifactId}-${pom.project.version}-release.zip">
+            <zipfileset dir="${staging.dir}"/>
+        </zip>
+    </target>
+
+    <!-- Package into zip -->
+    <target name="zip-release" depends="build,javadoc-zip">
+
+        <antcall target="sign-and-checksums">
+            <param name="staging.dir" value="${build.dir}/staging/midletrunner"/>
+            <param name="pom.file" value="pom.xml"/>
+            <param name="deployment.jar" value="${dist.dir}/midletrunner.jar"/>
+            <param name="sources.zip" value="${dist.dir}/me4se-src-${version}.zip"/>
+            <param name="javadoc.zip" value="${dist.dir}/midletrunner-javadoc.zip"/>
+        </antcall>
+        <antcall target="sign-and-checksums">
+            <param name="staging.dir" value="${build.dir}/staging/m3gbasic"/>
+            <param name="pom.file" value="opt/m3g_basic/pom.xml"/>
+            <param name="deployment.jar" value="${dist.dir}/m3gbasic.jar"/>
+            <param name="sources.zip" value="${dist.dir}/m3gbasic-src.zip"/>
+            <param name="javadoc.zip" value="${dist.dir}/m3gbasic-javadoc.zip"/>
+        </antcall>
+        <antcall target="sign-and-checksums">
+            <param name="staging.dir" value="${build.dir}/staging/opt"/>
+            <param name="pom.file" value="opt/pom.xml"/>
+            <param name="deployment.jar" value="${dist.dir}/opt.jar"/>
+            <param name="sources.zip" value="${dist.dir}/opt-src.zip"/>
+            <param name="javadoc.zip" value="${dist.dir}/opt-javadoc.zip"/>
+        </antcall>
+        <antcall target="sign-and-checksums">
+            <param name="staging.dir" value="${build.dir}/staging/desktop"/>
+            <param name="pom.file" value="opt/swingme/pom.xml"/>
+        </antcall>
+
+        <zip destfile="${dist.dir}/me4se-full-4.0.0-release.zip">
+            <zipfileset dir="${build.dir}/staging/midletrunner"/>
+            <zipfileset dir="${build.dir}/staging/m3gbasic"/>
+            <zipfileset dir="${build.dir}/staging/opt"/>
+            <zipfileset dir="${build.dir}/staging/desktop"/>
+        </zip>
+    </target>
+
+
+
+
+    <target name="install" depends="zip-release">
+        <copy todir="${user.home}/.m2/repository">
+            <fileset dir="${build.dir}/staging/midletrunner"/>
+            <fileset dir="${build.dir}/staging/m3gbasic"/>
+            <fileset dir="${build.dir}/staging/opt"/>
+            <fileset dir="${build.dir}/staging/desktop"/>
+        </copy>
+    </target>
+
+</project>
+

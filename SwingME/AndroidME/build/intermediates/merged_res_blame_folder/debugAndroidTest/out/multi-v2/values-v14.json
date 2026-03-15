@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/incremental/mergeDebugAndroidTestResources/merged.dir/values-v14/values-v14.xml",
+            "map": [
+                {
+                    "source": "/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/packaged_res/debug/values-v14/values-v14.xml",
+                    "from": {
+                        "startLines": "2,5,8,11,12,13,14,15,18,19,22,25,26",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,218,399,570,641,724,805,898,1073,1136,1290,1456,1531",
+                        "endLines": "4,7,10,11,12,13,14,17,18,21,24,25,28",
+                        "endColumns": "9,9,9,70,82,80,92,9,62,9,9,74,9",
+                        "endOffsets": "213,394,565,636,719,800,893,1068,1131,1285,1451,1526,1689"
+                    }
+                }
+            ]
+        }
+    ]
+}
