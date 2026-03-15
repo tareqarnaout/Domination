@@ -18,8 +18,9 @@ net/yura/domination/android/GameActivity.java
  net.yura.domination.android.GameActivity$6
  net.yura.domination.android.GameActivity$7
  net.yura.domination.android.GameActivity$8
- net.yura.domination.android.GameActivity$8$1
- net.yura.domination.android.GameActivity$8$2
+ net.yura.domination.android.GameActivity$9
+ net.yura.domination.android.GameActivity$9$1
+ net.yura.domination.android.GameActivity$9$2
 net/yura/domination/android/TheBackupAgent.java
  net.yura.domination.android.TheBackupAgent
 net/yura/domination/android/push/PushActivity.java

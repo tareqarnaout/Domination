@@ -3,24 +3,24 @@
 3    package="net.yura.mobile.test" >
 4
 5    <uses-sdk
-5-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:5:5-74
+5-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:5:5-74
 6        android:minSdkVersion="16"
-6-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:5:15-41
+6-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:5:15-41
 7        android:targetSdkVersion="16" />
-7-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:5:42-71
+7-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:5:42-71
 8
 9    <instrumentation
-9-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:11:5-15:70
+9-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:11:5-15:70
 10        android:name="android.test.InstrumentationTestRunner"
-10-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:11:22-75
+10-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:11:22-75
 11        android:functionalTest="false"
-11-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:14:22-52
+11-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:14:22-52
 12        android:handleProfiling="false"
-12-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:13:22-53
+12-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:13:22-53
 13        android:label="Tests for net.yura.mobile.test"
-13-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:15:22-68
+13-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:15:22-68
 14        android:targetPackage="net.yura.mobile.test" />
-14-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:12:22-66
+14-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:12:22-66
 15
 16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 16-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:22:5-79
@@ -36,14 +36,14 @@
 19-->[com.google.firebase:firebase-iid:21.0.1] /home/tareq/.gradle/caches/transforms-2/files-2.1/49ead053a5e846c8cf8dfe345932cc17/firebase-iid-21.0.1/AndroidManifest.xml:26:22-79
 20
 21    <application
-21-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:7:5-9:19
+21-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:7:5-9:19
 22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 22-->[androidx.core:core:1.0.0] /home/tareq/.gradle/caches/transforms-2/files-2.1/de66cade21afc2c94a5efde307d3b93e/core-1.0.0/AndroidManifest.xml:22:18-86
 23        android:debuggable="true" >
-23-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:7:18-43
+23-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:7:18-43
 24        <uses-library android:name="android.test.runner" />
-24-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:8:9-60
-24-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2616823446027007727.xml:8:23-57
+24-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:8:9-60
+24-->/home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/tmp/manifest/androidTest/debug/manifestMerger2126847384652434445.xml:8:23-57
 25
 26        <activity
 26-->[:AndroidME] /home/tareq/Desktop/New Folder 1/SwingME/AndroidME/build/intermediates/library_manifest/debug/AndroidManifest.xml:12:9-15:63
